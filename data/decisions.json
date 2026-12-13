@@ -1,0 +1,15 @@
+{ "note": "Editor decisions: pending facts from these sources are rejected (university pages, outdated or superseded by an official source).",
+  "reject": [
+    {"country":"CA","url":"sfu.ca/","why":"university newsletter; IRCC official fact approved instead"},
+    {"country":"GB","url":"ncl.ac.uk/","why":"university page; gov.uk Home Office fact approved instead"},
+    {"country":"JO","url":"السياسة_العامة_لقبول_الطلبة_الوافدين","why":"2022-2023 policy, outdated"},
+    {"country":"MY","url":"imi.gov.my/index.php/en/main-services/visa/student-pass","why":"conflicts with Education Malaysia / EMGS rule"},
+    {"country":"MY","url":"educationmalaysia.gov.my/Get-In-Touch/FAQ","why":"replaced by corrected wave1f fact"},
+    {"country":"DE","url":"uni-stuttgart.de","why":"university page; Baden-Württemberg government source added"},
+    {"country":"TR","url":"iso.metu.edu.tr","why":"university page; csgb.gov.tr source added"},
+    {"country":"TR","url":"sis.itu.edu.tr","why":"university page; goc.gov.tr source added"},
+    {"country":"TR","url":"ostimteknik.edu.tr","why":"university page; goc.gov.tr source added"},
+    {"country":"EG","url":"aun.edu.eg","why":"single university page"},
+    {"country":"EG","url":"miuegypt.edu.eg","why":"single university page"},
+    {"country":"EG","url":"ejust.edu.eg","why":"single university page"}
+  ] }

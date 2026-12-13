@@ -1,0 +1,50 @@
+{
+ "note": "Wave-1d research via web search, 2026-12-12. Official government sources replacing university-page items. PENDING: verify before approving.",
+ "items": [
+  {
+   "country": "CA",
+   "category": "residency",
+   "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+   "text": {
+    "en": "IRCC: for a single study permit applicant outside Quebec, applications made on or after 1 September 2026 must show CAD 23,448 per year for living expenses, excluding tuition and transportation. (Applications from 1 Jan 2025 to 31 Aug 2026 used CAD 22,895.)",
+    "ar": "وفق IRCC: على المتقدم الفرد لتصريح الدراسة خارج كيبك، للطلبات المقدَّمة من 1 أيلول 2026، إثبات 23,448 دولارًا كنديًا سنويًا للمعيشة، دون الرسوم الدراسية والسفر. (الطلبات بين 1 كانون الثاني 2025 و31 آب 2026 كان المبلغ 22,895.)"
+   }
+  },
+  {
+   "country": "GB",
+   "category": "work",
+   "source_url": "https://www.gov.uk/government/publications/student-route-caseworker-guidance/student-and-child-student",
+   "text": {
+    "en": "Home Office guidance: a Student visa holder may work part-time during term time up to a maximum of 20 hours a week (for degree-level study) and full-time during vacations. Below degree level the limit is 10 hours a week.",
+    "ar": "إرشادات وزارة الداخلية البريطانية: يجوز لحامل تأشيرة الطالب العمل بدوام جزئي أثناء الدراسة بحد أقصى 20 ساعة أسبوعيًا (للمستوى الجامعي) وبدوام كامل في العطل. وفي ما دون المستوى الجامعي الحد 10 ساعات أسبوعيًا."
+   }
+  },
+  {
+   "country": "JO",
+   "category": "admission",
+   "source_url": "https://petra.gov.jo/ar/news/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A-%D9%81%D8%AA%D8%AD-%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D9%82%D8%A8%D9%88%D9%84-%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF-%D9%84%D9%84%D8%B7%D9%84%D8%A8%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D9%81%D8%AF%D9%8A%D9%86",
+   "text": {
+    "en": "Non-Jordanian students can browse programmes and apply directly through the Ministry of Higher Education's electronic portal 'Study in Jordan' (studyinjordan.jo), per the Jordan News Agency (Petra).",
+    "ar": "يستطيع الطلبة غير الأردنيين الاطلاع على التخصصات والتقديم مباشرة عبر البوابة الإلكترونية «أدرس في الأردن» (studyinjordan.jo) التابعة لوزارة التعليم العالي، بحسب وكالة الأنباء الأردنية (بترا)."
+   }
+  },
+  {
+   "country": "EG",
+   "category": "admission",
+   "source_url": "https://study-in-egypt.gov.eg/ar/how-to-apply",
+   "text": {
+    "en": "Study in Egypt (official government platform): applying has three steps — choose a programme or university, create an account and submit the application, then wait for the university's review and decision. Undergraduate and postgraduate applications have separate service paths.",
+    "ar": "منصة «ادرس في مصر» الحكومية الرسمية: التقديم على ثلاث خطوات: اختيار برنامج أو جامعة، ثم إنشاء حساب وتقديم طلب الالتحاق، ثم انتظار مراجعة الجامعة وقرارها. وللجامعي والدراسات العليا مساران منفصلان للخدمة."
+   }
+  },
+  {
+   "country": "EG",
+   "category": "recognition",
+   "source_url": "https://scu.eg/en/",
+   "text": {
+    "en": "The Supreme Council of Universities is the authority in Egypt responsible for equating academic degrees (bachelor, master, doctorate) and diplomas awarded by institutions not governed by Universities Law No. 49 of 1972; a specialised committee reviews the submitted documents.",
+    "ar": "المجلس الأعلى للجامعات هو الجهة المسؤولة في مصر عن معادلة الدرجات العلمية (بكالوريوس، ماجستير، دكتوراه) والدبلومات الصادرة عن مؤسسات غير خاضعة لقانون تنظيم الجامعات رقم 49 لسنة 1972، وتراجع لجنة متخصصة المستندات المقدَّمة."
+   }
+  }
+ ]
+}

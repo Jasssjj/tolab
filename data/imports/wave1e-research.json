@@ -1,0 +1,50 @@
+{
+ "note": "Wave-1e research (Turkiye), 2026-12-12. Official government sources only. PENDING: verify before approving.",
+ "items": [
+  {
+   "country": "TR",
+   "category": "scholarships",
+   "source_url": "https://turkiyeburslari.gov.tr/tamzamanlibursprogram",
+   "text": {
+    "en": "Türkiye Scholarships (full-time programmes): applications are received online through the Türkiye Scholarships Application System (TBBS) between 10 January and 20 February each year.",
+    "ar": "منح تركيا (البرامج كاملة الوقت): تُستقبل الطلبات إلكترونيًا عبر نظام التقديم TBBS بين 10 كانون الثاني و20 شباط من كل عام."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "scholarships",
+   "source_url": "https://turkiyeburslari.gov.tr/scholarshipsprograms",
+   "text": {
+    "en": "Türkiye Scholarships minimum academic achievement: 70% for associate and bachelor's candidates, 75% for graduate candidates. Some departments and programmes add their own criteria.",
+    "ar": "الحد الأدنى للتحصيل الدراسي في منح تركيا: 70% لمرحلتي الدبلوم والبكالوريوس، و75% للدراسات العليا. وقد تضيف بعض الأقسام والبرامج شروطًا خاصة بها."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "tuition",
+   "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/turkiye",
+   "text": {
+    "en": "Study in Europe (European Commission) country profile: at public universities in Türkiye, tuition is about €250–700 per year for bachelor's and €500–1,200 per year for master's programmes; fees differ between public and foundation (private) universities.",
+    "ar": "بحسب صفحة «ادرس في أوروبا» التابعة للمفوضية الأوروبية: الرسوم في الجامعات الحكومية التركية نحو 250–700 يورو سنويًا للبكالوريوس و500–1,200 يورو للماجستير، وتختلف الرسوم بين الجامعات الحكومية وجامعات الوقف (الخاصة)."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "admission",
+   "source_url": "https://www.studyinturkiye.gov.tr/StudyinTurkey/StudyinTurkeyTRYOS",
+   "text": {
+    "en": "TR-YÖS is an exam designed for international students wishing to study in Türkiye. Some Turkish foundation universities require YÖS scores for admission, and some universities hold a special talent exam for fine arts, music and sports programmes.",
+    "ar": "TR-YÖS امتحان مخصص للطلبة الدوليين الراغبين بالدراسة في تركيا. تشترط بعض جامعات الوقف التركية نتيجة YÖS للقبول، وتعقد بعض الجامعات امتحان موهبة خاصًا لبرامج الفنون الجميلة والموسيقى والرياضة."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "residency",
+   "source_url": "https://e-ikamet.goc.gov.tr/Ikamet/BasvuruIstenenBelgeler/BasvuruFormuIstenenBelgeler?tur=5",
+   "text": {
+    "en": "Presidency of Migration Management (e-ikamet): if a student changes university, faculty or department to one in a different city, they must apply for a residence permit within 10 days at the provincial migration directorate of the new university's city.",
+    "ar": "رئاسة إدارة الهجرة (e-ikamet): إذا انتقل الطالب إلى جامعة أو كلية أو قسم في مدينة أخرى، فعليه التقدم بطلب إقامة خلال 10 أيام إلى مديرية الهجرة في مدينة الجامعة الجديدة."
+   }
+  }
+ ]
+}

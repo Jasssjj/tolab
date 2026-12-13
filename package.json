@@ -1,0 +1,32 @@
+{
+  "name": "tolab",
+  "version": "1.0.0",
+  "description": "Tolab (\u0637\u0644\u0627\u0628): study-abroad information platform",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "seed": "node --no-warnings seed.js",
+    "collect": "node --no-warnings collector/index.js",
+    "test": "node --no-warnings --test --test-force-exit test/run.test.js",
+    "agents": "node --no-warnings scripts/run-agent.js all",
+    "import:world": "node --no-warnings scripts/import-world.js",
+    "i18n:check": "node scripts/i18n-check.js",
+    "update-data": "node --no-warnings scripts/add-wave2.js && node --no-warnings scripts/apply-deep-pages.js",
+    "import-facts": "node --no-warnings scripts/import-facts.js",
+    "add-sources": "node --no-warnings scripts/add-sources.js",
+    "import-all": "node --no-warnings scripts/import-all.js",
+    "approve-official": "node --no-warnings scripts/approve-official.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "cheerio": "^1.2.0",
+    "express": "^5.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.5"
+  }
+}

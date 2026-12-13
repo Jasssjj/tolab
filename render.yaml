@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: tolab
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev || npm install --omit=dev
+    startCommand: node --no-warnings scripts/import-all.js && node --no-warnings server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: TOLAB_DB
+        value: /var/data/tolab.db
+      - key: ADMIN_TOKEN
+        sync: false
+    disk:
+      name: tolab-data
+      mountPath: /var/data
+      sizeGB: 1

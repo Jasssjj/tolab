@@ -1,0 +1,59 @@
+{
+ "note": "Wave-1b research via web search, 2026-12-10. PENDING: verify against the source before approving.",
+ "items": [
+  {
+   "country": "GB",
+   "category": "residency",
+   "source_url": "https://www.gov.uk/student-visa/money",
+   "text": {
+    "en": "Student visa maintenance funds: £1,529 per month (up to 9 months) for courses in London, £1,171 per month outside London, in addition to course fees. Exempt if you have held a UK visa for 12 months at the date of application.",
+    "ar": "أموال الإعاشة لتأشيرة الطالب: 1,529 جنيهًا شهريًا (حتى 9 أشهر) للدراسة في لندن، و1,171 جنيهًا خارج لندن، إضافةً إلى الرسوم الدراسية. يُستثنى من أقام في بريطانيا بتأشيرة سارية 12 شهرًا وقت التقديم."
+   }
+  },
+  {
+   "country": "DE",
+   "category": "residency",
+   "source_url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600",
+   "text": {
+    "en": "Blocked account (Sperrkonto) for student visa: the monthly withdrawal limit for students is currently 992 euros.",
+    "ar": "الحساب المغلق (Sperrkonto) لتأشيرة الدراسة: الحد الشهري للسحب للطلاب حاليًا 992 يورو."
+   }
+  },
+  {
+   "country": "DE",
+   "category": "residency",
+   "source_url": "https://nigeria.diplo.de/ng-en/2776104-2776104",
+   "text": {
+    "en": "Proof of funds for university studies is 992 euros net per month, required for a maximum of one year (e.g. 11,904 euros for a 12-month period).",
+    "ar": "إثبات القدرة المالية للدراسة الجامعية 992 يورو صافيًا شهريًا، ويُطلب لمدة أقصاها سنة واحدة (مثلًا 11,904 يورو لاثني عشر شهرًا)."
+   }
+  },
+  {
+   "country": "CA",
+   "category": "residency",
+   "source_url": "https://www.sfu.ca/students/isap/news/newsletters/new-financial-requirements-for-study-permit-application--effecti.html",
+   "text": {
+    "en": "From 1 September 2026, a single study permit applicant outside Quebec must show at least CAD 23,448 for living expenses, in addition to tuition and travel costs (university page quoting IRCC; confirm on the IRCC site).",
+    "ar": "ابتداءً من 1 أيلول 2026 يجب أن يُثبت المتقدم الفرد لتصريح الدراسة خارج كيبك 23,448 دولارًا كنديًا على الأقل للمعيشة، إضافةً إلى الرسوم وتكاليف السفر (صفحة جامعة تنقل عن IRCC؛ تأكد من موقع IRCC)."
+   }
+  },
+  {
+   "country": "AU",
+   "category": "work",
+   "source_url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500",
+   "text": {
+    "en": "Student visa (subclass 500) holders may work up to 48 hours per fortnight while the course is in session; masters by research and doctoral students have no limit after the course starts.",
+    "ar": "يسمح لحامل تأشيرة الطالب (الفئة 500) بالعمل حتى 48 ساعة كل أسبوعين أثناء الفصل الدراسي، ولا حد لساعات العمل لطلاب ماجستير البحث والدكتوراه بعد بدء الدراسة."
+   }
+  },
+  {
+   "country": "MY",
+   "category": "residency",
+   "source_url": "https://www.imi.gov.my/index.php/en/pass/student-pass/",
+   "text": {
+    "en": "The Student Pass application is submitted online by the institution or student through the EMGS portal; applicants must be outside Malaysia at the time of submission.",
+    "ar": "يُقدَّم طلب تصريح الطالب إلكترونيًا من المؤسسة أو الطالب عبر بوابة EMGS، ويجب أن يكون المتقدم خارج ماليزيا عند التقديم."
+   }
+  }
+ ]
+}

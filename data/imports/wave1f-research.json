@@ -1,0 +1,17 @@
+{
+ "note": "Wave-1f (replacements for university-page facts), 2026-12-13. Official government sources only. PENDING until approved.",
+ "items": [
+  {"country":"DE","category":"tuition","source_url":"https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/erhebung-von-gebuehren-fuer-internationale-studierende-und-das-zweitstudium",
+   "text":{"en":"Baden-Württemberg (state government): since winter semester 2017/18, international students from outside the EU/EEA pay a tuition fee of €1,500 per semester at the state's universities; a second degree costs €650 per semester. Other German states differ, and many charge no tuition.",
+           "ar":"ولاية بادن-فورتمبيرغ (حكومة الولاية): منذ الفصل الشتوي 2017/18 يدفع الطلاب الدوليون من خارج الاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية رسومًا دراسية قدرها 1500 يورو للفصل في جامعات الولاية، و650 يورو للفصل عند دراسة درجة ثانية. تختلف الولايات الألمانية الأخرى، وكثير منها لا يفرض رسومًا."}},
+  {"country":"MY","category":"work","source_url":"https://educationmalaysia.gov.my/get-in-touch/faq",
+   "text":{"en":"Education Malaysia (government): international students at public or private higher education institutions may work part-time up to 20 hours per week only during semester breaks or holidays longer than 7 days, in restaurants, petrol kiosks, mini markets and hotels, and only with prior approval from the Immigration Department. Working as a cashier is not permitted.",
+           "ar":"التعليم الماليزي (جهة حكومية): يجوز للطلاب الدوليين في مؤسسات التعليم العالي الحكومية أو الخاصة العمل بدوام جزئي حتى 20 ساعة أسبوعيًا فقط خلال عطل الفصول أو الإجازات التي تتجاوز 7 أيام، في المطاعم ومحطات الوقود والمتاجر الصغيرة والفنادق، وبموافقة مسبقة من دائرة الهجرة. العمل أمين صندوق غير مسموح."}},
+  {"country":"TR","category":"work","source_url":"https://www.csgb.gov.tr/uigm/calisma-izni/calisma-izni-degerlendirme-kriterleri/",
+   "text":{"en":"Ministry of Labour (Türkiye): associate and bachelor's students in full-time programmes may work part-time only after completing their first year, and need a work permit; these limits do not apply to full-time postgraduate students.",
+           "ar":"وزارة العمل (تركيا): يجوز لطلاب الدبلوم المتوسط والبكالوريوس في البرامج النظامية العمل بدوام جزئي فقط بعد إكمال السنة الأولى، ويلزمهم تصريح عمل؛ ولا تنطبق هذه القيود على طلاب الدراسات العليا النظاميين."}},
+  {"country":"TR","category":"residency","source_url":"https://www.goc.gov.tr/ogrenci-ikamet-izni-basvurusuna-iliskin-dokumanlar",
+   "text":{"en":"Presidency of Migration Management (Türkiye): foreigners studying in higher education programmes must obtain a student residence permit. First, extension and change-of-type applications are made online through the e-İkamet system.",
+           "ar":"رئاسة إدارة الهجرة (تركيا): يجب على الأجانب الدارسين في برامج التعليم العالي الحصول على إقامة طالب. وتُقدَّم طلبات الإقامة الأولى والتمديد وتغيير النوع إلكترونيًا عبر نظام e-İkamet."}}
+ ]
+}

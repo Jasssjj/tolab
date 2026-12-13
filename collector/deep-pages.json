@@ -1,0 +1,12 @@
+{
+ "jp-studyinjapan": ["https://www.studyinjapan.go.jp/en/planning/about-scholarship/","https://www.studyinjapan.go.jp/en/planning/scholarships/jasso-scholarships/index.html","https://www.studyinjapan.go.jp/en/other/jasso/supportprogram.html"],
+ "kr-studyinkorea": ["https://studyinkorea.go.kr/ko/plan/visaAndStay.do","https://www.studyinkorea.go.kr/ko/life/residenceAndStayInfo.do","https://www.studyinkorea.go.kr/en/expo/nationExpo.do"],
+ "nl-ind": ["https://ind.nl/en/study/pages/study-at-university.aspx","https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education"],
+ "nl-studyineurope": ["https://education.ec.europa.eu/study-in-europe/countries/netherlands","https://education.ec.europa.eu/study-in-europe/country-profiles/the-netherlands"],
+ "se-migrationsverket": ["https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html","https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/important-to-know.html","https://www.migrationsverket.se/en/you-want-to-apply/study/first--or-second-cycle-studies.html"],
+ "tr-burslari": ["https://turkiyeburslari.gov.tr/whyturkiyescholarships","https://turkiyeburslari.gov.tr/tamzamanlibursprogram","https://turkiyeburslari.gov.tr/5adimdabasvuru","https://turkiyeburslari.gov.tr/FAQ"],
+ "tr-studyineurope": ["https://education.ec.europa.eu/study-in-europe/country-profiles/turkiye"],
+ "nz-inz": ["https://www.immigration.govt.nz/visas/fee-paying-student-visa/","https://www.immigration.govt.nz/visas/english-language-student-visa/","https://www.immigration.govt.nz/about-us/news-centre/student-visas/","https://www.immigration.govt.nz/study/study-visas/visas-for-studying-in-new-zealand/"],
+ "it-esteri": ["https://www.esteri.it/en/ministero/sportello_info/domandefrequenti/studiare-in-italia/","https://studyinitaly.esteri.it/Static/ProcedureIscrizione"],
+ "sa-moe": ["https://moe.gov.sa/en/education/admission-and-registration/publicuniversitiesscholarships","https://moe.gov.sa/en/education/pages/scholarship.aspx"]
+}

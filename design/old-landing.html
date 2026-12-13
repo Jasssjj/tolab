@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلاب · me. Student — Study abroad, organised</title>
+<meta name="description" content="me. Student: admission, tuition, housing, residency and work rules for studying abroad, by country or by major, with sources.">
+<style>
+:root{--ink:#0f172a;--mut:#5b6b82;--bg:#f5f7fb;--card:#fff;--line:#e3e8f0;--blue:#0b5bd3;--blue2:#e7effd;--teal:#0f766e;--amber:#fff3d6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.logo{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:20px}
+.brand small{color:var(--mut);font-weight:500}.sp{flex:1}
+select{padding:.45rem .6rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;font:inherit}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:.8rem;font-weight:600;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:600}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:#0a4fb8}.btn.s{background:#fff;border-color:var(--line)}.btn.s:hover{background:var(--blue2)}
+.btn.sm{padding:.5rem 1rem}
+.hero{padding:72px 0 48px;background:radial-gradient(900px 400px at 85% -10%,#dbe8ff 0,transparent 60%),radial-gradient(700px 360px at 5% 0,#d9f3ee 0,transparent 60%)}
+.hero h1{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15;margin:0 0 16px;max-width:760px;letter-spacing:-.02em}
+.hero p.sub:empty{display:none}.hero p.sub{font-size:1.15rem;color:var(--mut);max-width:640px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.askbox{display:flex;gap:8px;max-width:640px;background:#fff;border:1px solid var(--line);border-radius:1rem;padding:8px;box-shadow:0 8px 30px rgba(15,23,42,.07)}
+.askbox input{flex:1;border:0;outline:0;font:inherit;padding:.6rem .8rem;background:transparent;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .85rem;font:inherit;font-size:.9rem;color:var(--mut);cursor:pointer}.chips button:hover{background:var(--blue2);color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:640px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:16px}.stat b{display:block;font-size:2rem;line-height:1.1;color:var(--blue)}.stat span{color:var(--mut);font-size:.9rem}
+section{padding:64px 0}section h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 8px;letter-spacing:-.01em}section .lead{color:var(--mut);margin:0 0 32px;max-width:640px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.path{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:28px;transition:.2s}.path:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.09);border-color:#c7d7f5}
+.path .ic{font-size:2rem}.path h3{margin:8px 0 6px;font-size:1.3rem}.path p{margin:0 0 14px;color:var(--mut)}.path .go{color:var(--blue);font-weight:600}
+.flags{display:flex;gap:6px;font-size:1.5rem;margin-top:10px;flex-wrap:wrap}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:22px}.feat .ic{width:42px;height:42px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px}
+.feat h3{margin:0 0 6px;font-size:1.05rem}.feat p{margin:0;color:var(--mut);font-size:.95rem}
+.alt{background:#fff;border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{position:relative;padding:22px;border-radius:1rem;background:var(--bg);border:1px solid var(--line)}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:1.05rem}.step p{margin:0;color:var(--mut);font-size:.95rem}
+.trust{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.badges{display:flex;flex-direction:column;gap:10px}.badge{padding:12px 16px;border-radius:.9rem;background:#fff;border:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.b{font-size:.78rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;white-space:nowrap}.b.v{background:#dcf5e7;color:#14633a}.b.a{background:var(--amber);color:#7a4a00}.b.s{background:#ede9fe;color:#4c2fa8}
+.note{margin-top:18px;padding:14px 16px;border-radius:.9rem;background:var(--amber);color:#6b4300;font-size:.92rem}
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.langs span{padding:.45rem 1rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:500}
+.final{text-align:center;background:linear-gradient(135deg,#0b5bd3,#0f766e);color:#fff;border-radius:1.6rem;padding:54px 24px}.final h2{margin:0 0 10px}.final p{margin:0 auto 24px;max-width:560px;opacity:.92}.final .btn{background:#fff;color:var(--blue)}
+footer{padding:36px 0;color:var(--mut);font-size:.9rem;text-align:center}
+@media(max-width:860px){.two,.trust,.steps{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}.hero{padding-top:44px}.stat b{font-size:1.5rem}.nav .btn{display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="logo" id="logo">ط</span><span><b id="brandname">طلاب</b></span></a>
+  <span class="sp"></span>
+  <a class="btn p sm" href="/app" data-i="open"></a>
+  <select id="lang" aria-label="Language"></select>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1 data-i="h1"></h1>
+  <p class="sub" data-i="sub"></p>
+  <div class="cta"><a class="btn p" href="/app#/" data-i="c1"></a><a class="btn s" href="/app#/compare" data-i="c2"></a></div>
+  <form class="askbox" id="askf"><input id="askq" maxlength="300" data-ph="askph" aria-label="question"><button class="btn p sm" data-i="askbtn"></button></form>
+  <div class="chips" id="chips"></div>
+  <div class="stats">
+    <div class="stat"><b id="n1">–</b><span data-i="st1"></span></div>
+    <div class="stat"><b id="n2">–</b><span data-i="st2"></span></div>
+    <div class="stat"><b id="n3">7</b><span data-i="st3"></span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i="pt"></h2><p class="lead" data-i="pl"></p>
+  <div class="two">
+    <a class="path" href="/app#/"><div class="ic">🌍</div><h3 data-i="p1t"></h3><p data-i="p1d"></p><span class="go" data-i="go"></span><div class="flags" id="flags"></div></a>
+    <a class="path" href="/app#/" id="majorpath"><div class="ic">🎓</div><h3 data-i="p2t"></h3><p data-i="p2d"></p><span class="go" data-i="go"></span><div class="flags">🩺 ⚙️ 💻 ⚖️ 📊</div></a>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2 data-i="ft"></h2><p class="lead" data-i="fl"></p>
+  <div class="grid4">
+    <div class="feat"><div class="ic">🔎</div><h3 data-i="f1t"></h3><p data-i="f1d"></p></div>
+    <div class="feat"><div class="ic">🧭</div><h3 data-i="f2t"></h3><p data-i="f2d"></p></div>
+    <div class="feat"><div class="ic">⇄</div><h3 data-i="f3t"></h3><p data-i="f3d"></p></div>
+    <div class="feat"><div class="ic">💬</div><h3 data-i="f4t"></h3><p data-i="f4d"></p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i="ht"></h2><p class="lead" data-i="hl"></p>
+  <div class="steps">
+    <div class="step"><h3 data-i="s1t"></h3><p data-i="s1d"></p></div>
+    <div class="step"><h3 data-i="s2t"></h3><p data-i="s2d"></p></div>
+    <div class="step"><h3 data-i="s3t"></h3><p data-i="s3d"></p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap trust">
+  <div><h2 data-i="tt"></h2><p class="lead" data-i="tl"></p>
+    <div class="note" data-i="tn"></div></div>
+  <div class="badges">
+    <div class="badge"><span class="b v" data-i="bv"></span><span data-i="bvd"></span></div>
+    <div class="badge"><span class="b a" data-i="ba"></span><span data-i="bad"></span></div>
+    <div class="badge"><span class="b s" data-i="bs"></span><span data-i="bsd"></span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i="lt"></h2>
+  <div class="langs"><span>العربية</span><span>English</span><span>Français</span><span>Deutsch</span><span>Español</span><span>中文</span><span>हिन्दी</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="final">
+  <h2 data-i="fnt"></h2><p data-i="fnd"></p><a class="btn" href="/app#/" data-i="c1"></a>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span data-i="foot"></span></div></footer>
+
+<script>
+const T={
+ar:{open:'افتح المنصة',h1:'هذه أول منصة شاملة تستخدم الذكاء الاصطناعي في مساعدة الطلاب الراغبين في إكمال دراستهم العليا، وتقدّم كل المعلومات الضرورية التي يحتاجونها.',sub:'',c1:'ابدأ الاستكشاف',c2:'قارن بين دولتين',askph:'مثال: هل يمكنني العمل أثناء الدراسة في أيرلندا؟',askbtn:'اسأل',st1:'دولة في المنصة',st2:'جامعة مدرجة',st3:'لغات',
+pt:'مساران للوصول',pl:'ابدأ من الدولة التي تفكر بها، أو من التخصص الذي تريده.',p1t:'حسب الدولة',p1d:'القبول، الرسوم، السكن، الإقامة، العمل، المنح وتكلفة المعيشة في صفحة واحدة.',p2t:'حسب التخصص',p2d:'اعرف أين يُدرَّس تخصصك، وبأي لغة، وما شروطه الخاصة.',go:'استعرض ←',
+ft:'ماذا ستجد',fl:'أدوات صُمّمت لأسئلة الطلاب الحقيقية.',f1t:'مصادر مرفقة',f1d:'كل معلومة تحمل رابط مصدرها: جهة حكومية أو جامعة أو موقع.',f2t:'مخصّصة لك',f2d:'أدخل جنسيتك وتخصصك لتظهر لك الشروط التي تخصك، مثل شهادة APS للمتقدمين من بعض الدول.',f3t:'مقارنة جانبية',f3d:'قارن بين دولتين أو تخصصين أو اختبارين لغويين، مثل IELTS وTOEFL.',f4t:'مستشار يجيب من الحقائق',f4d:'يجيب من المعلومات الموثقة فقط، وإن لم تتوفر قال لك ذلك بدل أن يخمّن.',
+ht:'كيف تعمل المنصة',hl:'نجمع آلياً، ونراجع بشرياً، ثم ننشر.',s1t:'جمع آلي',s1d:'وكلاء بحث موزعون على أقاليم العالم يقرؤون المواقع الحكومية والجامعية باحترام شروط المواقع.',s2t:'مراجعة بشرية',s2d:'لا تُنشر أي معلومة مجموعة آلياً قبل أن يوافق عليها محرر.',s3t:'نشر بسبع لغات',s3d:'تُعرض المعلومة بلغتك، وإن لم تُترجم بعد تظهر بالإنجليزية مع تنبيه.',
+tt:'الشفافية أولاً',tl:'تعرف دائماً مدى موثوقية كل معلومة قبل أن تبني عليها قراراً.',tn:'ملاحظة: المنصة في مرحلة النموذج الأولي، ومعظم المحتوى الحالي تجريبي أو لم يراجعه محرر بعد. تأكد دائماً من المصدر الرسمي قبل التقديم.',bv:'موثّق',bvd:'راجعه محرر وطابق مصدره.',ba:'جُمع آلياً',bad:'مأخوذ من صفحة رسمية ولم يُراجع بشرياً بعد.',bs:'تجريبي',bsd:'مثال لعرض الفكرة، تحقق من المصدر.',
+lt:'بسبع لغات',fnt:'ابدأ رحلتك بمعلومة صحيحة',fnd:'اختر دولتك المستهدفة أو اسأل مباشرة، وستجد المصدر تحت كل إجابة.',foot:'طلاب · نموذج أولي · المعلومات استرشادية وتتغير، فتحقق من الجهة الرسمية.',
+chips:['العمل أثناء الدراسة في أيرلندا','رسوم الدراسة في كندا','سكن في ألمانيا','الطب في أيرلندا']},
+en:{open:'Open the platform',h1:'The first comprehensive platform to use artificial intelligence to help students who want to pursue postgraduate studies, providing all the essential information they need.',sub:'',c1:'Start exploring',c2:'Compare two countries',askph:'e.g. Can I work while studying in Ireland?',askbtn:'Ask',st1:'countries listed',st2:'universities listed',st3:'languages',
+pt:'Two ways in',pl:'Start from the country you are considering, or from the major you want.',p1t:'By country',p1d:'Admission, tuition, housing, residency, work, scholarships and living costs on one page.',p2t:'By major',p2d:'See where your major is taught, in which language, and its specific requirements.',go:'Browse →',
+ft:'What you get',fl:'Tools built around real student questions.',f1t:'Sources on every fact',f1d:'Each item links to its source: a government body, a university or a website.',f2t:'Personalised',f2d:'Enter your nationality and major to see the rules that apply to you, such as the APS certificate for some applicants.',f3t:'Side-by-side comparison',f3d:'Compare two countries, two majors or language tests such as IELTS and TOEFL.',f4t:'An advisor that answers from facts',f4d:'It answers only from documented information, and says so when something is not documented.',
+ht:'How it works',hl:'Collected automatically, reviewed by people, then published.',s1t:'Automatic collection',s1d:'Research agents across world regions read government and university sites, respecting each site’s rules.',s2t:'Human review',s2d:'Nothing collected automatically is published until an editor approves it.',s3t:'Seven languages',s3d:'Information is shown in your language; if not translated yet it appears in English with a notice.',
+tt:'Transparency first',tl:'You always see how reliable an item is before you rely on it.',tn:'Note: this is a prototype. Most current content is sample or not yet editor-reviewed. Always confirm on the official source before applying.',bv:'Verified',bvd:'Reviewed by an editor and checked against its source.',ba:'Auto-collected',bad:'Taken from an official page, not yet reviewed by a person.',bs:'Sample',bsd:'Illustrative example; verify at the source.',
+lt:'In seven languages',fnt:'Start with the right information',fnd:'Pick your target country or just ask — the source is shown under every answer.',foot:'Tolab · prototype · Information is indicative and changes; confirm with the official body.',
+chips:['Work while studying in Ireland','Tuition in Canada','Housing in Germany','Medicine in Ireland']},
+fr:{open:'Ouvrir la plateforme',h1:"La première plateforme complète qui utilise l'intelligence artificielle pour aider les étudiants souhaitant poursuivre des études supérieures, en fournissant toutes les informations essentielles dont ils ont besoin.",sub:'',c1:'Commencer',c2:'Comparer deux pays',askph:'ex. Puis-je travailler en étudiant en Irlande ?',askbtn:'Demander',st1:'pays répertoriés',st2:'universités',st3:'langues',
+pt:'Deux entrées',pl:'Partez du pays envisagé ou de la filière souhaitée.',p1t:'Par pays',p1d:'Admission, frais, logement, séjour, travail, bourses et coût de la vie sur une page.',p2t:'Par filière',p2d:'Où votre filière est enseignée, dans quelle langue et avec quelles conditions.',go:'Parcourir →',
+ft:'Ce que vous trouvez',fl:'Des outils pensés pour les vraies questions des étudiants.',f1t:'Sources partout',f1d:'Chaque information renvoie à sa source : organisme public, université ou site.',f2t:'Personnalisé',f2d:'Indiquez nationalité et filière pour voir les règles qui vous concernent.',f3t:'Comparaison côte à côte',f3d:'Comparez deux pays, deux filières ou des tests comme IELTS et TOEFL.',f4t:'Un conseiller factuel',f4d:'Il ne répond qu’avec des informations documentées et le dit sinon.',
+ht:'Comment ça marche',hl:'Collecte automatique, relecture humaine, puis publication.',s1t:'Collecte automatique',s1d:'Des agents par région lisent les sites publics et universitaires en respectant leurs règles.',s2t:'Relecture humaine',s2d:'Rien n’est publié avant validation par un éditeur.',s3t:'Sept langues',s3d:'Affiché dans votre langue ; sinon en anglais avec un avertissement.',
+tt:'La transparence d’abord',tl:'Vous voyez la fiabilité de chaque information avant de vous y fier.',tn:'Note : prototype. La plupart des contenus sont des exemples ou non relus. Vérifiez toujours la source officielle.',bv:'Vérifié',bvd:'Relu par un éditeur et vérifié à la source.',ba:'Collecté automatiquement',bad:'Issu d’une page officielle, pas encore relu.',bs:'Exemple',bsd:'Illustration ; à vérifier à la source.',
+lt:'En sept langues',fnt:'Commencez avec la bonne information',fnd:'Choisissez un pays ou posez une question : la source est indiquée sous chaque réponse.',foot:'Tolab · prototype · Informations indicatives ; vérifiez auprès de l’organisme officiel.',
+chips:['Travailler en étudiant en Irlande','Frais au Canada','Logement en Allemagne','Médecine en Irlande']},
+de:{open:'Plattform öffnen',h1:'Die erste umfassende Plattform, die künstliche Intelligenz nutzt, um Studierende bei ihrem weiterführenden Studium zu unterstützen – mit allen wichtigen Informationen, die sie brauchen.',sub:'',c1:'Jetzt entdecken',c2:'Zwei Länder vergleichen',askph:'z. B. Kann ich in Irland neben dem Studium arbeiten?',askbtn:'Fragen',st1:'Länder gelistet',st2:'Universitäten',st3:'Sprachen',
+pt:'Zwei Wege',pl:'Starten Sie beim Land oder beim Wunschfach.',p1t:'Nach Land',p1d:'Zulassung, Gebühren, Wohnen, Aufenthalt, Arbeit, Stipendien und Lebenshaltung auf einer Seite.',p2t:'Nach Fach',p2d:'Wo Ihr Fach gelehrt wird, in welcher Sprache und mit welchen Voraussetzungen.',go:'Ansehen →',
+ft:'Was Sie bekommen',fl:'Werkzeuge für die echten Fragen von Studierenden.',f1t:'Quellen zu jeder Angabe',f1d:'Jede Information verlinkt ihre Quelle: Behörde, Universität oder Website.',f2t:'Personalisiert',f2d:'Mit Staatsangehörigkeit und Fach sehen Sie die für Sie geltenden Regeln.',f3t:'Direkter Vergleich',f3d:'Vergleichen Sie Länder, Fächer oder Tests wie IELTS und TOEFL.',f4t:'Berater mit Faktenbasis',f4d:'Er antwortet nur aus dokumentierten Informationen und sagt es, wenn etwas fehlt.',
+ht:'So funktioniert es',hl:'Automatisch gesammelt, von Menschen geprüft, dann veröffentlicht.',s1t:'Automatisches Sammeln',s1d:'Regionale Recherche-Agenten lesen staatliche und Hochschulseiten unter Beachtung ihrer Regeln.',s2t:'Menschliche Prüfung',s2d:'Nichts wird ohne Freigabe durch eine Redaktion veröffentlicht.',s3t:'Sieben Sprachen',s3d:'In Ihrer Sprache angezeigt; sonst auf Englisch mit Hinweis.',
+tt:'Transparenz zuerst',tl:'Sie sehen stets, wie verlässlich eine Angabe ist.',tn:'Hinweis: Prototyp. Viele Inhalte sind Beispiele oder noch ungeprüft. Immer an der offiziellen Quelle bestätigen.',bv:'Geprüft',bvd:'Von einer Redaktion geprüft und mit der Quelle abgeglichen.',ba:'Automatisch erfasst',bad:'Aus offizieller Seite, noch nicht geprüft.',bs:'Beispiel',bsd:'Illustration; an der Quelle prüfen.',
+lt:'In sieben Sprachen',fnt:'Starten Sie mit den richtigen Informationen',fnd:'Land wählen oder direkt fragen – unter jeder Antwort steht die Quelle.',foot:'Tolab · Prototyp · Angaben unverbindlich; bei der offiziellen Stelle prüfen.',
+chips:['Arbeiten neben dem Studium in Irland','Gebühren in Kanada','Wohnen in Deutschland','Medizin in Irland']},
+es:{open:'Abrir la plataforma',h1:'La primera plataforma integral que utiliza inteligencia artificial para ayudar a los estudiantes que desean cursar estudios de posgrado, con toda la información esencial que necesitan.',sub:'',c1:'Empezar',c2:'Comparar dos países',askph:'p. ej. ¿Puedo trabajar mientras estudio en Irlanda?',askbtn:'Preguntar',st1:'países listados',st2:'universidades',st3:'idiomas',
+pt:'Dos caminos',pl:'Empieza por el país o por la carrera que quieres.',p1t:'Por país',p1d:'Admisión, tasas, alojamiento, residencia, trabajo, becas y coste de vida en una página.',p2t:'Por carrera',p2d:'Dónde se estudia tu carrera, en qué idioma y con qué requisitos.',go:'Explorar →',
+ft:'Qué encontrarás',fl:'Herramientas pensadas para las preguntas reales de los estudiantes.',f1t:'Fuentes en cada dato',f1d:'Cada dato enlaza su fuente: organismo público, universidad o web.',f2t:'Personalizado',f2d:'Indica tu nacionalidad y carrera para ver las reglas que te afectan.',f3t:'Comparación lado a lado',f3d:'Compara países, carreras o pruebas como IELTS y TOEFL.',f4t:'Un asesor basado en datos',f4d:'Responde solo con información documentada y lo dice si falta.',
+ht:'Cómo funciona',hl:'Recopilación automática, revisión humana y publicación.',s1t:'Recopilación automática',s1d:'Agentes por región leen webs oficiales y universitarias respetando sus normas.',s2t:'Revisión humana',s2d:'Nada se publica sin la aprobación de un editor.',s3t:'Siete idiomas',s3d:'Se muestra en tu idioma; si no, en inglés con un aviso.',
+tt:'Transparencia primero',tl:'Siempre ves lo fiable que es cada dato antes de apoyarte en él.',tn:'Nota: prototipo. Gran parte del contenido es de ejemplo o sin revisar. Confirma siempre en la fuente oficial.',bv:'Verificado',bvd:'Revisado por un editor y contrastado con la fuente.',ba:'Recopilado automáticamente',bad:'Tomado de una página oficial, aún sin revisión humana.',bs:'Ejemplo',bsd:'Ilustración; verifica en la fuente.',
+lt:'En siete idiomas',fnt:'Empieza con la información correcta',fnd:'Elige un país o pregunta: la fuente aparece bajo cada respuesta.',foot:'Tolab · prototipo · Información orientativa; confirma con el organismo oficial.',
+chips:['Trabajar estudiando en Irlanda','Tasas en Canadá','Alojamiento en Alemania','Medicina en Irlanda']},
+zh:{open:'打开平台',h1:'这是首个利用人工智能帮助有意继续深造的学生的综合平台，提供他们所需的全部关键信息。',sub:'',c1:'开始探索',c2:'比较两个国家',askph:'例如：在爱尔兰留学可以打工吗？',askbtn:'提问',st1:'收录国家',st2:'收录大学',st3:'种语言',
+pt:'两种入口',pl:'从您考虑的国家出发，或从想学的专业出发。',p1t:'按国家',p1d:'入学、学费、住宿、居留、打工、奖学金和生活成本，一页看全。',p2t:'按专业',p2d:'了解专业在哪里开设、授课语言及特别要求。',go:'去浏览 →',
+ft:'您能获得什么',fl:'围绕学生真实问题设计的工具。',f1t:'每条信息附来源',f1d:'每条信息都链接到来源：政府机构、大学或网站。',f2t:'个性化',f2d:'输入国籍和专业，即可看到适用于您的规定。',f3t:'并排比较',f3d:'比较两个国家、两个专业，或雅思与托福等语言考试。',f4t:'基于事实的顾问',f4d:'只依据已记录的信息回答，没有记录时会如实告知。',
+ht:'运作方式',hl:'自动收集，人工审核，再发布。',s1t:'自动收集',s1d:'按世界区域分工的研究代理读取政府和大学网站，并遵守网站规则。',s2t:'人工审核',s2d:'自动收集的内容未经编辑批准不会发布。',s3t:'七种语言',s3d:'以您的语言显示；尚未翻译时以英文显示并提示。',
+tt:'透明优先',tl:'在您依赖信息之前，始终能看到它的可靠程度。',tn:'提示：这是原型。当前多数内容为示例或尚未审核。申请前请务必在官方来源核实。',bv:'已核实',bvd:'经编辑审核并与来源核对。',ba:'自动收集',bad:'来自官方页面，尚未人工审核。',bs:'示例',bsd:'仅作示意，请到来源核实。',
+lt:'支持七种语言',fnt:'从正确的信息开始',fnd:'选择目标国家或直接提问——每个回答下都有来源。',foot:'Tolab · 原型 · 信息仅供参考，请以官方机构为准。',
+chips:['在爱尔兰边读边工','加拿大学费','德国住宿','爱尔兰医学']},
+hi:{open:'प्लेटफ़ॉर्म खोलें',h1:"यह पहला व्यापक प्लेटफ़ॉर्म है जो कृत्रिम बुद्धिमत्ता की मदद से उच्च शिक्षा जारी रखने के इच्छुक छात्रों को वे सभी ज़रूरी जानकारियाँ देता है जिनकी उन्हें आवश्यकता है।",sub:'',c1:'खोज शुरू करें',c2:'दो देशों की तुलना',askph:'जैसे: क्या आयरलैंड में पढ़ते समय काम कर सकता हूँ?',askbtn:'पूछें',st1:'सूचीबद्ध देश',st2:'सूचीबद्ध विश्वविद्यालय',st3:'भाषाएँ',
+pt:'दो रास्ते',pl:'अपने पसंदीदा देश से या मनचाहे विषय से शुरू करें।',p1t:'देश के अनुसार',p1d:'प्रवेश, शुल्क, आवास, निवास, काम, छात्रवृत्ति और रहने का खर्च एक पेज पर।',p2t:'विषय के अनुसार',p2d:'जानें आपका विषय कहाँ, किस भाषा में और किन शर्तों पर पढ़ाया जाता है।',go:'देखें →',
+ft:'आपको क्या मिलेगा',fl:'छात्रों के असली सवालों के लिए बने उपकरण।',f1t:'हर जानकारी का स्रोत',f1d:'हर जानकारी अपने स्रोत से जुड़ी है: सरकारी संस्था, विश्वविद्यालय या वेबसाइट।',f2t:'आपके लिए अनुकूल',f2d:'राष्ट्रीयता और विषय दर्ज करें, आपके लिए लागू नियम दिखेंगे।',f3t:'आमने-सामने तुलना',f3d:'दो देशों, दो विषयों या IELTS और TOEFL जैसी परीक्षाओं की तुलना करें।',f4t:'तथ्यों पर आधारित सलाहकार',f4d:'यह केवल दर्ज जानकारी से उत्तर देता है और न हो तो साफ़ बताता है।',
+ht:'यह कैसे काम करता है',hl:'स्वचालित संग्रह, मानव समीक्षा, फिर प्रकाशन।',s1t:'स्वचालित संग्रह',s1d:'क्षेत्रवार शोध एजेंट सरकारी और विश्वविद्यालय साइटों के नियमों का पालन करते हुए जानकारी पढ़ते हैं।',s2t:'मानव समीक्षा',s2d:'संपादक की मंज़ूरी के बिना कुछ भी प्रकाशित नहीं होता।',s3t:'सात भाषाएँ',s3d:'आपकी भाषा में दिखता है; अनुवाद न हो तो अंग्रेज़ी में सूचना के साथ।',
+tt:'पारदर्शिता पहले',tl:'भरोसा करने से पहले आप हर जानकारी की विश्वसनीयता देख सकते हैं।',tn:'ध्यान दें: यह प्रोटोटाइप है। अधिकांश सामग्री नमूना है या अभी समीक्षित नहीं। आवेदन से पहले आधिकारिक स्रोत से पुष्टि करें।',bv:'सत्यापित',bvd:'संपादक द्वारा जाँचा और स्रोत से मिलाया गया।',ba:'स्वचालित रूप से संग्रहित',bad:'आधिकारिक पेज से, अभी मानव समीक्षा नहीं।',bs:'नमूना',bsd:'उदाहरण मात्र; स्रोत पर जाँचें।',
+lt:'सात भाषाओं में',fnt:'सही जानकारी से शुरुआत करें',fnd:'लक्षित देश चुनें या सीधे पूछें — हर उत्तर के नीचे स्रोत है।',foot:'Tolab · प्रोटोटाइप · जानकारी सांकेतिक है; आधिकारिक संस्था से पुष्टि करें।',
+chips:['आयरलैंड में पढ़ाई के साथ काम','कनाडा में शुल्क','जर्मनी में आवास','आयरलैंड में मेडिसिन']}
+};
+const NAMES={ar:'العربية',en:'English',fr:'Français',de:'Deutsch',es:'Español',zh:'中文',hi:'हिन्दी'};
+let lang=localStorage.getItem('tolab.lang')||(navigator.language||'ar').slice(0,2);if(!T[lang])lang='en';
+const $=s=>document.querySelector(s);
+function apply(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+ document.getElementById('brandname').textContent=lang==='ar'?'طلاب':'me. Student';document.getElementById('logo').textContent=lang==='ar'?'ط':'m.';document.title=(lang==='ar'?'طلاب':'me. Student');
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+ $('#chips').innerHTML=t.chips.map(c=>`<button type="button">${c}</button>`).join('');
+ $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{location.href='/app#/ask/'+encodeURIComponent(b.textContent)});
+ $('#lang').innerHTML=Object.keys(NAMES).map(l=>`<option value="${l}" ${l===lang?'selected':''}>${NAMES[l]}</option>`).join('')}
+$('#lang').onchange=e=>{lang=e.target.value;localStorage.setItem('tolab.lang',lang);apply()};
+$('#askf').onsubmit=e=>{e.preventDefault();const q=$('#askq').value.trim();location.href='/app#/ask/'+encodeURIComponent(q)};
+apply();
+fetch('/api/meta?lang='+lang).then(r=>r.json()).then(m=>{
+ $('#n1').textContent=m.countries.length;$('#n2').textContent=m.countries.reduce((a,c)=>a+(c.universities_count||0),0).toLocaleString();
+ const cov=m.countries.filter(c=>c.coverage!=='listed').slice(0,10);
+ const fl=cc=>[...cc.toUpperCase()].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join('');
+ $('#flags').innerHTML=cov.map(c=>`<span title="${c.name}">${fl(c.code)}</span>`).join('');
+}).catch(()=>{});
+</script>
+</body>
+</html>

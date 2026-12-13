@@ -1,0 +1,113 @@
+{
+ "note": "Wave-1 research via web search, 2026-12-10. All PENDING: verify each against the source URL before approving.",
+ "items": [
+  {
+   "country": "TR",
+   "category": "scholarships",
+   "source_url": "https://turkiyeburslari.gov.tr/scholarshipsprograms",
+   "text": {
+    "en": "Türkiye Scholarships age limits: under 21 for bachelor/associate, under 30 for master, under 35 for PhD, under 50 for research.",
+    "ar": "منح تركيا (Türkiye Bursları): الحد الأقصى للعمر أقل من 21 سنة للبكالوريوس، وأقل من 30 للماجستير، وأقل من 35 للدكتوراه، وأقل من 50 لمنحة البحث."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "scholarships",
+   "source_url": "https://turkiyeburslari.gov.tr/scholarshipsprograms",
+   "text": {
+    "en": "Minimum academic achievement for Türkiye Scholarships: 70% for associate/bachelor, 75% for graduate, 90% for medicine, dentistry and pharmacy.",
+    "ar": "الحد الأدنى للتحصيل في منح تركيا: 70% للبكالوريوس، و75% للدراسات العليا، و90% للطب وطب الأسنان والصيدلة."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "scholarships",
+   "source_url": "https://dkp.ytb.gov.tr/en/departments/international-students",
+   "text": {
+    "en": "Türkiye Scholarships is open to citizens of all countries; about 5,000 international students receive it each year.",
+    "ar": "منح تركيا مفتوحة لمواطني جميع الدول، ويحصل عليها نحو 5,000 طالب دولي سنويًا."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "scholarships",
+   "source_url": "https://arsiv.turkiyeburslari.gov.tr/Content/Upload/files/TB%20Kitap%C3%A7%C4%B1k_ENG.pdf",
+   "text": {
+    "en": "Türkiye Scholarships cover accommodation, health insurance and a one-year Turkish language course, plus university placement.",
+    "ar": "تشمل منح تركيا السكن والتأمين الصحي ودورة لغة تركية لمدة سنة، إضافة إلى التسجيل في الجامعة."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "residency",
+   "source_url": "https://www.sis.itu.edu.tr/EN/student/intenational-students/residence-permit.php",
+   "text": {
+    "en": "All international students in Türkiye must obtain a student residence permit for the period of study (university guidance, Istanbul Technical University).",
+    "ar": "يجب على كل طالب دولي في تركيا الحصول على إقامة طالب طوال فترة الدراسة (إرشادات جامعة إسطنبول التقنية)."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "residency",
+   "source_url": "https://ird.ostimteknik.edu.tr/visa-and-residence-permit",
+   "text": {
+    "en": "Entry options depend on nationality (visa, e-visa or visa-free); students then book the residence permit appointment online at e-ikamet.goc.gov.tr (university guidance).",
+    "ar": "طريقة الدخول إلى تركيا (تأشيرة أو تأشيرة إلكترونية أو بلا تأشيرة) تختلف بحسب الجنسية، ثم تُحجز الإقامة إلكترونيًا عبر e-ikamet.goc.gov.tr (إرشادات جامعية)."
+   }
+  },
+  {
+   "country": "EG",
+   "category": "admission",
+   "source_url": "https://aun.edu.eg/student/undergraduate/rules",
+   "text": {
+    "en": "Non-Egyptian applicants apply through the Study in Egypt portal (admission.study-in-egypt.gov.eg) and upload the required documents (university page).",
+    "ar": "يتقدّم غير المصريين عبر منصة Study in Egypt (admission.study-in-egypt.gov.eg) ويرفعون المستندات المطلوبة (صفحة جامعة أسيوط)."
+   }
+  },
+  {
+   "country": "EG",
+   "category": "admission",
+   "source_url": "https://aun.edu.eg/student/undergraduate/paper?gvas=pink",
+   "text": {
+    "en": "Documents on the Study in Egypt platform: academic certificate copy, valid passport copy (or valid refugee card) and a personal photo.",
+    "ar": "المستندات على منصة Study in Egypt: صورة الشهادة الدراسية، وصورة جواز سفر ساري (أو بطاقة لاجئ سارية)، وصورة شخصية."
+   }
+  },
+  {
+   "country": "EG",
+   "category": "admission",
+   "source_url": "https://miuegypt.edu.eg/admission-requirements/",
+   "text": {
+    "en": "Arab secondary certificates must be attested by the issuing country's Ministry of Education and Ministry of Foreign Affairs and the Egyptian Embassy (university page).",
+    "ar": "الشهادات الثانوية العربية تحتاج تصديقًا من وزارة التربية ووزارة الخارجية في بلد الإصدار ومن السفارة المصرية (صفحة جامعة MIU)."
+   }
+  },
+  {
+   "country": "EG",
+   "category": "recognition",
+   "source_url": "https://ejust.edu.eg/int-admission",
+   "text": {
+    "en": "For non-Egyptian students an equivalency certificate from the Egyptian Supreme Council of Universities is required (university page).",
+    "ar": "يُطلب من الطالب غير المصري شهادة معادلة من المجلس الأعلى للجامعات المصرية (صفحة الجامعة المصرية اليابانية)."
+   }
+  },
+  {
+   "country": "JO",
+   "category": "admission",
+   "source_url": "https://petra.gov.jo/ar/news/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A-%D9%81%D8%AA%D8%AD-%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D9%82%D8%A8%D9%88%D9%84-%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF-%D9%84%D9%84%D8%B7%D9%84%D8%A8%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D9%81%D8%AF%D9%8A%D9%86",
+   "text": {
+    "en": "The Ministry of Higher Education opens unified admission for non-Jordanian students through an electronic system; for 2026-2027 it opened on 1 June, covering public and private universities and all degrees.",
+    "ar": "تفتح وزارة التعليم العالي القبول الموحد للطلبة الوافدين إلكترونيًا؛ ففي عام 2026-2027 فُتح الباب في 1 حزيران لجميع التخصصات والدرجات في الجامعات الرسمية والخاصة."
+   }
+  },
+  {
+   "country": "JO",
+   "category": "admission",
+   "source_url": "https://mohe.gov.jo/ebv4.0/root_storage/ar/eb_list_page/السياسة_العامة_لقبول_الطلبة_الوافدين_في_الجامعات_الاردنية_للعام_الجامعي_2022-2023.pdf",
+   "text": {
+    "en": "Admission of non-Jordanian students follows a general policy issued each academic year by the Higher Education Council; the bachelor certificate must be certified by the Jordanian Ministry of Education. Check the current year's policy.",
+    "ar": "قبول الطلبة الوافدين يخضع لسياسة عامة يصدرها مجلس التعليم العالي كل عام جامعي، وتشترط في البكالوريوس شهادة مصدّقة من وزارة التربية والتعليم الأردنية. راجع سياسة العام الحالي."
+   }
+  }
+ ]
+}

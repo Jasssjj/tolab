@@ -1,0 +1,122 @@
+{
+ "note": "Wave-1c research via web search, 2026-12-10. PENDING: verify against the source before approving.",
+ "items": [
+  {
+   "country": "CA",
+   "category": "work",
+   "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
+   "text": {
+    "en": "Eligible international students may work up to 24 hours per week off campus during regular school terms, and may hold more than one job within that limit; remote work for an employer outside Canada does not count toward it.",
+    "ar": "يحق للطلاب الدوليين المؤهلين العمل حتى 24 ساعة أسبوعيًا خارج الحرم الجامعي خلال الفصول الدراسية، ويجوز تعدد الوظائف ضمن هذا الحد؛ ولا يُحتسب العمل عن بُعد لصالح جهة خارج كندا."
+   }
+  },
+  {
+   "country": "CA",
+   "category": "work",
+   "source_url": "https://ircc.canada.ca/english/helpcentre/questions-answers-by-topic.asp?st=15.3",
+   "text": {
+    "en": "From 1 April 2026, post-secondary international students no longer need a co-op work permit for student work placements such as co-ops or internships.",
+    "ar": "ابتداءً من 1 نيسان 2026 لا يحتاج طلاب ما بعد الثانوية الدوليين إلى تصريح عمل تعاوني للتدريب الميداني مثل برامج co-op والتدريب."
+   }
+  },
+  {
+   "country": "AU",
+   "category": "work",
+   "source_url": "https://www.studyaustralia.gov.au/en_in/plan-your-move/your-guide-to-visas/temporary-graduate-visa-subclass-485.html",
+   "text": {
+    "en": "The Temporary Graduate visa (subclass 485) lets eligible international graduates live, work and study in Australia temporarily after completing their studies.",
+    "ar": "تتيح تأشيرة الخريج المؤقت (الفئة 485) للخريجين الدوليين المؤهلين الإقامة والعمل والدراسة في أستراليا مؤقتًا بعد إنهاء دراستهم."
+   }
+  },
+  {
+   "country": "AU",
+   "category": "residency",
+   "source_url": "https://studyaustralia.gov.au/ja/plan-your-move/your-guide-to-visas/temporary-graduate-visa-subclass-485",
+   "text": {
+    "en": "Temporary Graduate visa (485) eligibility includes: aged 35 or under when applying (exceptions apply), holding a Student (subclass 500) visa within the last six months, an AFP police check application, and evidence of the required English level.",
+    "ar": "من شروط تأشيرة الخريج المؤقت (485): ألا يتجاوز العمر 35 سنة عند التقديم (مع استثناءات)، وحيازة تأشيرة طالب (500) خلال آخر ستة أشهر، وإثبات طلب فحص الشرطة الفيدرالية، وإثبات مستوى اللغة الإنجليزية المطلوب."
+   }
+  },
+  {
+   "country": "AU",
+   "category": "work",
+   "source_url": "https://studyaustralia.gov.au/en_in/plan-your-move/your-guide-to-visas/temporary-graduate-visa-subclass-485",
+   "text": {
+    "en": "Post-Study Work stream holders can usually stay in Australia for two to four years depending on study level and qualification.",
+    "ar": "يمكن لحاملي مسار ما بعد الدراسة البقاء في أستراليا عادةً من سنتين إلى أربع سنوات بحسب المستوى الدراسي والمؤهل."
+   }
+  },
+  {
+   "country": "MY",
+   "category": "work",
+   "source_url": "https://www.imi.gov.my/index.php/en/main-services/visa/student-pass",
+   "text": {
+    "en": "Immigration Department of Malaysia: Student Pass holders may work part-time up to 20 hours per week at approved locations only (restaurants, petrol stations, mini markets, hotels).",
+    "ar": "دائرة الهجرة الماليزية: يُسمح لحاملي تصريح الطالب بالعمل بدوام جزئي حتى 20 ساعة أسبوعيًا في أماكن معتمدة فقط (مطاعم ومحطات وقود ومتاجر صغيرة وفنادق)."
+   }
+  },
+  {
+   "country": "MY",
+   "category": "work",
+   "source_url": "https://educationmalaysia.gov.my/Get-In-Touch/FAQ",
+   "text": {
+    "en": "Education Malaysia FAQ: part-time work (max 20 hours per week) is allowed ONLY during semester breaks or holidays longer than 7 days, with prior Immigration approval submitted through the institution; cashier work is not permitted. This is stricter than the Immigration page wording: verify before relying on it.",
+    "ar": "أسئلة Education Malaysia الشائعة: العمل الجزئي (حتى 20 ساعة أسبوعيًا) مسموح فقط خلال عطل الفصول أو العطل التي تزيد على 7 أيام، وبموافقة مسبقة من الهجرة تُقدَّم عبر المؤسسة التعليمية، ولا يُسمح بالعمل كأمين صندوق. هذا أشد من صياغة صفحة الهجرة، فتحقق قبل الاعتماد."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "work",
+   "source_url": "https://csgb.gov.tr/en/frequently-asked-questions/directorate-general-of-international-labour-force/work-permit/",
+   "text": {
+    "en": "Foreigners must obtain a work permit or work permit exemption from the Ministry of Labour and Social Security before starting work in Türkiye.",
+    "ar": "يجب على الأجنبي الحصول على تصريح عمل أو إعفاء منه من وزارة العمل والضمان الاجتماعي قبل البدء بالعمل في تركيا."
+   }
+  },
+  {
+   "country": "TR",
+   "category": "work",
+   "source_url": "https://iso.metu.edu.tr/en/node/261",
+   "text": {
+    "en": "University guidance (METU): a student residence permit does not give the right to work; undergraduates can get a work permit only after completing the first year and only for part-time jobs; working without a permit can lead to cancellation of the residence permit.",
+    "ar": "إرشادات جامعية (METU): إقامة الطالب لا تمنح حق العمل؛ ويحصل طلاب البكالوريوس على تصريح عمل بعد إكمال السنة الأولى فقط ولوظائف بدوام جزئي؛ والعمل بلا تصريح قد يؤدي إلى إلغاء الإقامة."
+   }
+  },
+  {
+   "country": "DE",
+   "category": "tuition",
+   "source_url": "https://education.ec.europa.eu/study-in-europe/countries/germany",
+   "text": {
+    "en": "Most state universities in Germany charge no tuition fees for Bachelor's and many Master's courses; some Master's, online programmes and private universities charge high fees.",
+    "ar": "معظم الجامعات الحكومية الألمانية لا تفرض رسومًا دراسية على البكالوريوس وكثير من برامج الماجستير، لكن بعض برامج الماجستير والبرامج الإلكترونية والجامعات الخاصة تفرض رسومًا مرتفعة."
+   }
+  },
+  {
+   "country": "DE",
+   "category": "work",
+   "source_url": "https://education.ec.europa.eu/study-in-europe/countries/germany",
+   "text": {
+    "en": "Non-EU/EEA students in Germany may work 140 full days or 280 half days per year, or up to 20 hours per week; working more needs special permission.",
+    "ar": "يجوز للطلاب من خارج الاتحاد الأوروبي العمل في ألمانيا 140 يومًا كاملًا أو 280 نصف يوم سنويًا، أو حتى 20 ساعة أسبوعيًا؛ والعمل أكثر من ذلك يحتاج إذنًا خاصًا."
+   }
+  },
+  {
+   "country": "DE",
+   "category": "tuition",
+   "source_url": "https://www.uni-stuttgart.de/en/study/new-in-stuttgart/finances/international/",
+   "text": {
+    "en": "University page (Stuttgart): in Baden-Württemberg state universities, non-EU degree-seeking students pay 1,500 EUR tuition per semester plus a semester contribution of about 180 EUR.",
+    "ar": "صفحة جامعية (شتوتغارت): في الجامعات الحكومية بولاية بادن-فورتمبيرغ يدفع الطلاب من خارج الاتحاد الأوروبي 1,500 يورو رسومًا دراسية لكل فصل، إضافةً إلى رسم فصلي نحو 180 يورو."
+   }
+  },
+  {
+   "country": "GB",
+   "category": "work",
+   "source_url": "https://www.ncl.ac.uk/student-progress/visa/working-in-uk",
+   "text": {
+    "en": "University guidance (Newcastle): a Student route visa allows 20 hours per week of work during term time at degree level, and 10 hours per week below degree level (e.g. foundation courses).",
+    "ar": "إرشادات جامعية (نيوكاسل): تسمح تأشيرة الطالب بالعمل 20 ساعة أسبوعيًا في الفصول الدراسية للمستوى الجامعي، و10 ساعات أسبوعيًا لما دون المستوى الجامعي (مثل السنة التأسيسية)."
+   }
+  }
+ ]
+}

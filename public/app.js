@@ -435,7 +435,49 @@
         <div class="grid">${r.countries.map((c) => `<a class="card mcard" href="#/country/${c.code}"><span class="flag">${flag(c.code)}</span><h3>${esc(c.name)}</h3>${c.is_home ? `<span class="badge verified">${esc(u.homeBadge)}</span> ` : ''}<span class="badge ${fitClass(c)}">${esc(fitLabel(c))}</span><div class="meter"><i style="width:${Math.max(8, Math.min(100, c.score * 10))}%"></i></div>${c.is_home && !c.documented ? `<p class="meta">${esc(u.homeNoData)}</p>` : ''}
           <ul class="why">${c.reasons.map((x) => `<li class="ok">✓ ${esc(why(x))}</li>`).join('')}${c.gaps.map((g) => `<li class="gap">– ${esc(u.gap[g] || g)}</li>`).join('')}</ul></a>`).join('')}</div>
         <p class="meta">${esc(fill(u.mCoverage, { a: r.assessed, t: r.assessed + r.not_assessed }))}</p><div class="note">${esc(u.mNote)}</div>`;
+      reportButton(out, r, m, u, why);
     };
+  }
+
+
+  // ---- Personal report: built in the browser from the student's answers + published/verified facts only. Printed or saved as PDF by the browser.
+  const REP = {
+    ar: { title: 'تقريري الشخصي', sub: 'تقرير إرشادي مبني على إجاباتك وعلى معلومات موثّقة فقط', profile: 'ملفك', nat: 'الجنسية', level: 'المرحلة', budget: 'الميزانية', langs: 'اللغات', interests: 'الاهتمامات', goals: 'الأهداف', any: 'غير محدد',
+      dest: 'أنسب الوجهات لك', majors: 'تخصصات مقترحة', next: 'خطواتك التالية',
+      steps: ['افتح صفحة كل دولة في tolab.me وراجع الشروط من مصدرها الرسمي قبل أي قرار.', 'جهّز الوثائق الأساسية (جواز السفر، الشهادات المصدّقة، اختبار اللغة إن لزم).', 'قارن بين وجهتين في صفحة «المقارنة» ثم قرّر أيهما تبدأ به.'],
+      note: 'تقرير مستقل وإرشادي. ما لم يُوثَّق بعد يظهر في المنصة بعبارة «غير موثّق بعد» ولا يُخمَّن. تحقق دائمًا من المصدر الرسمي. لا تتلقى المنصة مالًا من أي جامعة.', btn: '📄 حفظ تقريري (PDF)', date: 'التاريخ' },
+    en: { title: 'My personal report', sub: 'An advisory report based on your answers and documented facts only', profile: 'Your profile', nat: 'Nationality', level: 'Level', budget: 'Budget', langs: 'Languages', interests: 'Interests', goals: 'Goals', any: 'Any',
+      dest: 'Best-fit destinations', majors: 'Suggested majors', next: 'Your next steps',
+      steps: ['Open each country page on tolab.me and check the conditions at their official source before deciding.', 'Prepare the basics: passport, attested certificates, a language test if required.', 'Compare two destinations on the Compare page, then decide which to start with.'],
+      note: 'Independent, advisory report. Anything not yet documented shows as “not documented yet” and is never guessed. Always verify at the official source. The platform takes no money from any university.', btn: '📄 Save my report (PDF)', date: 'Date' },
+  };
+  function reportButton(out, r, m, u, why) {
+    const R = REP[lang] || REP.en;
+    const btn = document.createElement('button');
+    btn.className = 'btn'; btn.style.margin = '14px 0'; btn.textContent = R.btn;
+    btn.onclick = () => {
+      const list = (keys, dict) => keys.map((k) => esc((dict || {})[k] || k)).join('، ') || esc(R.any);
+      const levelName = m.level ? (u[m.level] || m.level) : R.any;
+      const budgetName = (u.budget && u.budget[m.budget || 'any']) || R.any;
+      const top = r.countries.slice(0, 5);
+      let el = document.getElementById('rep'); if (!el) { el = document.createElement('div'); el.id = 'rep'; document.body.appendChild(el); }
+      el.innerHTML = `<h1>${esc(R.title)} — «${esc(u.brand || 'طلاب')}»</h1><p class="meta">${esc(R.sub)} · ${esc(R.date)}: ${new Date().toLocaleDateString(lang)}</p>
+        <h2>${esc(R.profile)}</h2><table class="rt">
+        <tr><th>${esc(R.nat)}</th><td>${profile.nat ? esc(countryName(profile.nat)) : esc(R.any)}</td></tr>
+        <tr><th>${esc(R.level)}</th><td>${esc(levelName)}</td></tr>
+        <tr><th>${esc(R.budget)}</th><td>${esc(budgetName)}</td></tr>
+        <tr><th>${esc(R.langs)}</th><td>${(m.langs || []).map((l) => esc(window.LANG_NAMES[l] || l)).join('، ') || esc(R.any)}</td></tr>
+        <tr><th>${esc(R.interests)}</th><td>${list(m.interests || [], u.int)}</td></tr>
+        <tr><th>${esc(R.goals)}</th><td>${list(m.goals || [], u.goal)}</td></tr></table>
+        <h2>${esc(R.dest)}</h2>${top.map((c) => `<div class="rc"><h3>${flag(c.code)} ${esc(c.name)} — ${esc(fitLabel(c))}</h3><ul>${c.reasons.map((x) => `<li>✓ ${esc(why(x))}</li>`).join('')}${c.gaps.map((g) => `<li>– ${esc(u.gap[g] || g)}</li>`).join('')}</ul></div>`).join('')}
+        ${r.majors.length ? `<h2>${esc(R.majors)}</h2><p>${r.majors.slice(0, 8).map((x) => esc(x.name)).join('، ')}</p>` : ''}
+        <h2>${esc(R.next)}</h2><ol>${R.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+        <p class="rnote">${esc(R.note)}</p><p class="rfoot">tolab.me</p>`;
+      document.body.classList.add('printing');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing'), 500);
+    };
+    out.appendChild(btn);
   }
 
   // ---- Comparison pages: #/compare/<country|major|test>/<A>/<B>

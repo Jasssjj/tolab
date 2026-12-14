@@ -231,3 +231,10 @@ h1[tabindex="-1"]:focus{outline:none}
 .steps{padding-inline-start:22px;line-height:1.9}
 
 .cbar{height:5px;border-radius:3px;background:#e5e5ee;margin-top:8px;overflow:hidden}.cbar i{display:block;height:100%;background:var(--accent)}
+
+/* personal report (print) */
+#rep{display:none}
+#rep .rt{border-collapse:collapse;width:100%}#rep .rt th,#rep .rt td{border:1px solid #ccd;padding:6px 10px;text-align:start}#rep .rt th{background:#f1f1f8;width:30%}
+#rep .rc{border:1px solid #ccd;border-radius:8px;padding:8px 12px;margin:8px 0;break-inside:avoid}#rep .rc ul{margin:4px 0;padding-inline-start:20px}
+#rep .rnote{margin-top:18px;padding:10px;background:#f7f4e6;border-radius:6px;font-size:.9em}#rep .rfoot{text-align:center;color:#667}
+@media print{body.printing>*:not(#rep){display:none!important}body.printing #rep{display:block;padding:12mm}}

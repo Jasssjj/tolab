@@ -6,8 +6,10 @@
   const LANGS = Object.keys(window.UI);
   const RTL = new Set(['ar']);
 
-  let lang = localStorage.getItem('tolab.lang') || (navigator.language || 'en').slice(0, 2);
-  if (!LANGS.includes(lang)) lang = 'en';
+  // Default is Arabic (the platform targets Arab students). A saved choice wins; so does a non-English supported browser language.
+  const bl = (navigator.language || 'ar').slice(0, 2);
+  let lang = localStorage.getItem('tolab.lang') || (bl !== 'en' && LANGS.includes(bl) ? bl : 'ar');
+  if (!LANGS.includes(lang)) lang = 'ar';
   let tab = 'country';
   let nf = { sev: '', kind: '', mine: false };
   let onlyCovered = false;

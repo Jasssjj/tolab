@@ -7,8 +7,25 @@ const { AGENTS, agentFor, POLICY } = require('./lib/agents');
 
 const CATEGORIES = ['admission', 'tuition', 'housing', 'residency', 'work', 'scholarships', 'life', 'doctorate', 'recognition'];
 const app = express();
+app.set('trust proxy', true);
+// ---- Anonymous traffic counter: daily totals only. No cookies, no IPs, no user agents are stored.
+// "Visitors" is approximated with a salted in-memory hash that is never written to disk and resets daily/on restart.
+db.exec('CREATE TABLE IF NOT EXISTS stats (day TEXT, kind TEXT, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))');
+const bump = db.prepare('INSERT INTO stats (day, kind, n) VALUES (?, ?, 1) ON CONFLICT(day, kind) DO UPDATE SET n = n + 1');
+const seen = { day: '', salt: '', set: new Set() };
+function count(kind, req) {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    if (seen.day !== day) { seen.day = day; seen.salt = require('crypto').randomBytes(8).toString('hex'); seen.set = new Set(); }
+    bump.run(day, kind);
+    if (kind === 'view') {
+      const h = require('crypto').createHash('sha256').update(seen.salt + (req.ip || '') + (req.headers['user-agent'] || '')).digest('hex');
+      if (!seen.set.has(h)) { seen.set.add(h); bump.run(day, 'visitor'); }
+    }
+  } catch {}
+}
 app.use(express.json());
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));   // the new home page is the landing page
+app.get('/', (req, res) => { count('view', req); res.sendFile(path.join(__dirname, 'public', 'index.html')); });   // the new home page is the landing page
 app.get('/app', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 // Self-hosted fonts (no third-party font CDN: avoids sending visitors' IPs to Google). Installed via npm (@fontsource).
 for (const [url, pkg] of [['/fonts/inter', '@fontsource-variable/inter'], ['/fonts/plex-ar', '@fontsource/ibm-plex-sans-arabic']]) {
@@ -230,7 +247,7 @@ function advise(question, lang, nat) {
   logQ(answers.length > 0);
   return { understood: u, agent: agentFor(u.countries[0]).id, answers, unknown };
 }
-app.get('/api/advisor', (req, res) => res.json(advise(String(req.query.q || '').slice(0, 300), L(req), normNat(req.query.nat))));
+app.get('/api/advisor', (req, res) => { count('advisor', req); res.json(advise(String(req.query.q || '').slice(0, 300), L(req), normNat(req.query.nat))); });
 
 
 // Chat: the advisor's country answers plus tool answers about a major (demand, certifications, classification).
@@ -353,6 +370,12 @@ app.post('/api/admin/translations', admin, (req, res) => {
     upd.run(JSON.stringify({ ...t, ar: it.ar.trim() }), it.id); n++;
   }
   res.json({ ok: true, updated: n });
+});
+app.get('/api/admin/stats', admin, (req, res) => {
+  const days = Math.min(+req.query.days || 14, 90);
+  const rows = db.prepare("SELECT day, kind, n FROM stats WHERE day >= date('now', ?) ORDER BY day DESC").all('-' + days + ' day');
+  const by = {}; for (const r of rows) (by[r.day] ||= { day: r.day, view: 0, visitor: 0, advisor: 0 })[r.kind] = r.n;
+  res.json({ days: Object.values(by) });
 });
 app.get('/admin', (_, res) => res.sendFile(require('path').join(__dirname, 'public', 'admin.html')));
 

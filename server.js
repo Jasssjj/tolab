@@ -15,6 +15,8 @@ const bump = db.prepare('INSERT INTO stats (day, kind, n) VALUES (?, ?, 1) ON CO
 const seen = { day: '', salt: '', set: new Set() };
 function count(kind, req) {
   try {
+    const ua = String(req.headers['user-agent'] || '');
+    if (req.method !== 'GET' || !ua || /render|bot|crawl|spider|monitor|uptime|health|curl|wget|python|node-fetch|headless/i.test(ua)) return;   // health checks and crawlers are not visitors
     const day = new Date().toISOString().slice(0, 10);
     if (seen.day !== day) { seen.day = day; seen.salt = require('crypto').randomBytes(8).toString('hex'); seen.set = new Set(); }
     bump.run(day, kind);

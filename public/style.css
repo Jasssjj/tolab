@@ -256,3 +256,4 @@ h1[tabindex="-1"]:focus{outline:none}
 body.print-report .card{box-shadow:none}body.print-report .rdest,body.print-report .rcat{break-inside:avoid}body.print-report details{border:0}body.print-report{background:#fff}}
 
 .rpt ul{list-style:none;padding-inline-start:4px}.rpt ul ul{padding-inline-start:18px}
+.rcat .more{margin-top:6px}.rcat .more summary{font-size:.85em;color:#666;cursor:pointer}

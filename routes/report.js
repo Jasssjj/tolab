@@ -133,7 +133,7 @@ module.exports = (app, ctx) => {
       return { c, rows, cms, courseLangs, courseLevels, cost, crit, percent, okList, gaps, documentedCats: CATS.filter((k) => has(rows, k)), is_home: code === home };
     };
 
-    const evals = candidates.map(evaluate).filter(Boolean).sort((a, b) => b.percent - a.percent || a.c.code.localeCompare(b.c.code));
+    const evals = candidates.map(evaluate).filter(Boolean).sort((a, b) => b.percent - a.percent || b.documentedCats.length - a.documentedCats.length || a.c.code.localeCompare(b.c.code));
     let top = evals.slice(0, 5);
     const mine = evals.find((e) => e.is_home);
     if (mine && !top.includes(mine)) top = [...top.slice(0, 4), mine];
@@ -154,9 +154,10 @@ module.exports = (app, ctx) => {
     const catLabel = { admission: T('القبول والتقديم', 'Admission & applying'), tuition: T('الرسوم الدراسية', 'Tuition'), housing: T('السكن', 'Housing'), residency: T('الإقامة والتأشيرة', 'Residency & visa'), work: T('العمل', 'Work'),
       scholarships: T('المنح', 'Scholarships'), life: T('الحياة والمعيشة', 'Life & living'), recognition: T('الاعتراف بالشهادة', 'Degree recognition'), doctorate: T('الدكتوراه', 'Doctorate') };
 
+    const CONF = { verified: 3, auto: 2, sample: 1 };
     const destinations = top.map((e, i) => {
       const dossier = CATS.map((k) => {
-        const fs = e.rows.filter((f) => f.category === k).sort((a, b) => (b.major ? 1 : 0) - (a.major ? 1 : 0)).slice(0, 3);
+        const fs = e.rows.filter((f) => f.category === k).sort((a, b) => (CONF[b.confidence] || 0) - (CONF[a.confidence] || 0) || (b.major ? 1 : 0) - (a.major ? 1 : 0)).slice(0, 3);
         return { cat: k, label: catLabel[k], documented: fs.length > 0, facts: fs.map((f) => ({ text: pick(f.text, lang).text, confidence: f.confidence, verified_at: f.verified_at, source_name: sources[f.source_id]?.name || null, source_url: f.source_url || sources[f.source_id]?.url || null, for_you: !!(f.nationality && P.nat && f.nationality.includes(P.nat)) })) };
       });
       const whyYes = e.okList.slice(0, 4).map((x) => `${x.label}: ${x.detail}`);
@@ -167,7 +168,7 @@ module.exports = (app, ctx) => {
       if (P.gpa && needsFunding) verify.push(T(`معدلك (${gpaName[P.gpa]}) قارنه بالحد الأدنى لأي منحة تتقدم لها؛ فكثير من المنح تضع حدًا أدنى للمعدل.`, `Compare your grades (${gpaName[P.gpa]}) with each scholarship’s minimum; many set one.`));
       if (P.family === 'kids' || P.family === 'spouse') verify.push(T('تحقق من شروط استقدام الأسرة (التأشيرة والتأمين والسكن) في المصدر الرسمي.', 'Check the rules for bringing your family (visa, insurance, housing) at the official source.'));
       return {
-        rank: i + 1, code: e.c.code, name: nm(e.c.name, lang), percent: e.percent, label: label(e.percent), is_home: e.is_home,
+        rank: i + 1, code: e.c.code, name: nm(e.c.name, lang), percent: e.percent, no_data: e.is_home && e.documentedCats.length < 3, label: (e.is_home && e.documentedCats.length < 3) ? T('لم نوثّق بلدك بعد', 'Your country is not documented yet') : label(e.percent), is_home: e.is_home,
         criteria: e.crit.map((x) => ({ key: x.key, label: x.label, status: x.status, points: x.points, max: x.max, detail: x.detail })),
         why_yes: whyYes, why_check: whyCheck, verify,
         offered: e.cms.map((m) => ({ major: nm(majorRows[m.major].name, lang), languages: m.languages.split(','), levels: m.levels.split(',') })),
@@ -201,7 +202,7 @@ module.exports = (app, ctx) => {
     // Comparison matrix of the top 3.
     const t3 = destinations.slice(0, 3);
     const matrix = t3.length >= 2 ? [
-      { row: T('نسبة المطابقة', 'Fit'), cells: t3.map((d) => `${d.percent}% (${d.label})`) },
+      { row: T('نسبة المطابقة', 'Fit'), cells: t3.map((d) => d.no_data ? d.label : `${d.percent}% (${d.label})`) },
       { row: T('لغة الدراسة', 'Teaching language'), cells: t3.map((d) => d.langs.join('/').toUpperCase() || '—') },
       { row: T('الرسوم', 'Tuition'), cells: t3.map((d) => d.cost ? d.cost.label : T('غير موثّق بعد', 'Not documented yet')) },
       ...['scholarships', 'work', 'residency', 'housing'].map((k) => ({ row: catLabel[k], cells: t3.map((d) => (d.dossier.find((x) => x.cat === k).documented ? T('موثّق', 'Documented') : T('غير موثّق بعد', 'Not documented yet'))) })),

@@ -91,6 +91,7 @@
         <span class="eyebrow">${meta.countries.length} ${esc(t().sCountries)} · ${meta.majors.length} ${esc(t().sMajors)} · ${esc(t().sourcedEvery)}</span>
         <h1>${esc(t().h1)}<span class="d">.</span></h1>
         <p class="intro">${esc(t().intro)}</p><p class="scope">${esc(t().scope)}</p>
+        ${reportBanner()}
         <div class="search hs"><input id="q" type="search" placeholder="${esc(t().search)}" autocomplete="off" aria-label="${esc(t().search)}"><div id="res" class="results" hidden></div></div>
         ${levelChips()}
         <a class="btn xl" href="#/match">${esc(t().cta1)}</a>
@@ -443,6 +444,7 @@
   // ---- Deep personal report (#/report): a guided questionnaire, then a reasoned report built from documented facts only.
   const RD = {
     ar: {
+      hb: { tag: 'الأقوى في المنصة', h: 'تقريرك الشخصي المفصّل في دقيقتين', s: 'أجب عن أسئلة قليلة، فنخبرك أي الوجهات تناسبك ولماذا، وما شروطها، وكيف تقدّم، وما الذي لم نوثّقه بعد.', pts: ['من مصادر رسمية فقط', 'بلا تسجيل', 'لا نحفظ إجاباتك'], c: 'ابنِ تقريري' },
       nav: '📄 تقرير مفصّل', title: 'تقريرك الشخصي المفصّل', intro: 'أجب عن الأسئلة التالية (دقيقتان)، وسنبني لك تقريرًا يشرح لماذا هذه الوجهات، وما الشروط، وكيف تقدّم، وما الذي لم نوثّقه بعد. لا نحفظ إجاباتك على خادمنا.',
       s1: '١. من أنت؟', s2: '٢. ماذا تريد أن تدرس؟', s3: '٣. اللغة', s4: '٤. التمويل', s5: '٥. حياتك وخططك',
       nat: 'جنسيتك', where: 'أين تريد الدراسة؟', any: 'لا فرق', home: 'في بلدي', abroad: 'خارج بلدي', level: 'المرحلة التي ستدرسها', gpa: 'معدلك في آخر شهادة', gpaA: 'ممتاز', gpaB: 'جيد جدًا', gpaC: 'جيد', gpaD: 'مقبول',
@@ -461,6 +463,7 @@
       yes: 'يناسبك', partial: 'جزئي', bad: 'لا يناسب', unknown: 'غير موثّق', kinds: { strength: '✓ نقطة قوة', risk: '⚠ انتبه', tip: '💡 نصيحة' },
     },
     en: {
+      hb: { tag: 'Our strongest tool', h: 'Your detailed personal report in 2 minutes', s: 'Answer a few questions and we show which destinations fit you and why, the conditions, how to apply, and what we have not documented yet.', pts: ['Official sources only', 'No sign-up', 'Your answers are not stored'], c: 'Build my report' },
       nav: '📄 Detailed report', title: 'Your detailed personal report', intro: 'Answer a few questions (2 minutes) and we will build a report explaining why these destinations, the conditions, how to apply, and what we have not documented yet. Your answers are not stored on our server.',
       s1: '1. Who are you?', s2: '2. What do you want to study?', s3: '3. Language', s4: '4. Funding', s5: '5. Your life and plans',
       nat: 'Nationality', where: 'Where do you want to study?', any: 'Either', home: 'In my country', abroad: 'Abroad', level: 'Level to study', gpa: 'Grades in your last certificate', gpaA: 'Excellent', gpaB: 'Very good', gpaC: 'Good', gpaD: 'Acceptable',
@@ -480,6 +483,7 @@
     },
   };
   const RDt = () => (lang === 'ar' ? RD.ar : RD.en);
+  const reportBanner = () => { const b = RDt().hb; return `<a class="rbanner rv" href="#/report" id="rb"><span class="rb-tag">${esc(b.tag)}</span><b class="rb-h">${esc(b.h)}</b><span class="rb-s">${esc(b.s)}</span><span class="rb-pts">${b.pts.map((x) => `<i>✓ ${esc(x)}</i>`).join('')}</span><span class="btn xl rb-c">${esc(b.c)} ${arrow()}</span></a>`; };
   function reportLink(m) {
     return `<a class="btn" style="margin:14px 0;display:inline-block" href="#/report/run" id="goreport">${esc(RDt().nav)}</a>`;
   }

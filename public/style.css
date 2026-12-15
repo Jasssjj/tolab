@@ -257,3 +257,11 @@ body.print-report .card{box-shadow:none}body.print-report .rdest,body.print-repo
 
 .rpt ul{list-style:none;padding-inline-start:4px}.rpt ul ul{padding-inline-start:18px}
 .rcat .more{margin-top:6px}.rcat .more summary{font-size:.85em;color:#666;cursor:pointer}
+
+.rbanner{display:flex;flex-direction:column;gap:10px;margin-block:14px;padding:clamp(18px,4vw,30px);border-radius:24px;background:linear-gradient(135deg,var(--pri),var(--pri-hover));color:var(--on-pri);text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.rbanner:hover{text-decoration:none;filter:brightness(1.05)}
+.rbanner .rb-tag{align-self:flex-start;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.22);font-size:var(--fs-sm);font-weight:700}
+.rbanner .rb-h{font-size:clamp(1.35rem,4.6vw,2rem);line-height:1.2;font-weight:800}
+.rbanner .rb-s{font-size:1rem;line-height:1.65;max-width:62ch;opacity:.95}
+.rbanner .rb-pts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--fs-sm);font-weight:600}.rbanner .rb-pts i{font-style:normal}
+.rbanner .rb-c{background:var(--on-pri);color:var(--pri);margin-top:4px;max-width:420px}

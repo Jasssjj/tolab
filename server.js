@@ -346,6 +346,13 @@ app.get('/api/admin/approve-official', admin, (req, res) => {
   res.json({ ok: ok.length, kept: kept.length, list: ok.map((r) => r.country + ' · ' + r.category + ' · ' + r.h) });
 });
 app.post('/api/admin/approve-official', admin, (req, res) => res.json({ ok: true, ...require('./lib/review').approveOfficial(db) }));
+// ---- AI research agent (needs ANTHROPIC_API_KEY on the host). Auto-published facts stay reversible via the "agent" set in admin.
+app.get('/api/admin/agent/status', admin, (req, res) => res.json(require('./lib/researcher').status(db)));
+app.post('/api/admin/agent/run', admin, async (req, res) => {
+  const b = req.body || {};
+  const only = (/^[A-Z]{2}$/.test(b.country || '') || CATEGORIES.includes(b.category)) ? { country: /^[A-Z]{2}$/.test(b.country || '') ? b.country : undefined, category: CATEGORIES.includes(b.category) ? b.category : undefined } : undefined;
+  try { res.json(await require('./lib/researcher').runBatch(db, { max: 1, only, ignoreCap: false })); } catch (e) { res.status(500).json({ ok: false, error: 'failed' }); }
+});
 app.post('/api/admin/import-facts', admin, (req, res) => {   // JSON file upload from the admin page (same format as data/imports/*.json)
   try {
     const f = require('path').join(__dirname, 'data', 'imports', 'upload-' + Date.now() + '.json');
@@ -387,5 +394,5 @@ app.get('/healthz', (_, res) => res.json({ ok: true }));
 
 try { require('./lib/review').repairSources(db); } catch {}
 const PORT = process.env.PORT || 3000;
-if (require.main === module) app.listen(PORT, () => console.log(`me. Student running on http://localhost:${PORT}`));
+if (require.main === module) app.listen(PORT, () => { console.log(`me. Student running on http://localhost:${PORT}`); try { require('./lib/researcher').start(db); } catch (e) { console.log('[agent] not started', e.message); } });
 module.exports = app;

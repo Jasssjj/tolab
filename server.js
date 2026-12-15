@@ -270,7 +270,9 @@ app.get('/api/chat', (req, res) => {
   res.json({ ...adv, blocks, tools_used: used, answered });
 });
 
-require('./routes/extra')(app, { db, L, nm, normNat, admin: (q, r, n) => admin(q, r, n), CATEGORIES });
+const routeCtx = { db, L, nm, normNat, admin: (q, r, n) => admin(q, r, n), CATEGORIES };
+require('./routes/extra')(app, routeCtx);
+require('./routes/report')(app, routeCtx);
 
 // ---- Admin review queue for auto-collected facts (disabled unless ADMIN_TOKEN is set)
 function admin(req, res, next) {

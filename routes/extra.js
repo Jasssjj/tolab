@@ -209,6 +209,7 @@ module.exports = (app, ctx) => {
     arts: ['design', 'fine-arts', 'music', 'architecture', 'journalism-media'],
     social: ['sociology', 'psychology', 'journalism-media', 'history', 'philosophy'],
   };
+  ctx.INTEREST_MAJORS = INTEREST_MAJORS;
   const TIERS = ['free', 'low', 'mid', 'high'];
   const list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
   app.get('/api/match', (req, res) => {

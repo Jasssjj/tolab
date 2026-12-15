@@ -32,7 +32,7 @@
     $('#brand').innerHTML = wordmark();
     $('#skip').textContent = t().skip;
     document.title = lang === 'ar' ? 'طلاب · me. Student' : 'me. Student';
-    $('#mainnav').innerHTML = [['#/', 'nHome'], ['#/match', 'nMatch'], ['#/compare', 'nCompare'], ['#/recognition', 'nRecog'], ['#/news', 'nNews'], ['#/ask', 'nAsk']].map(([h, k]) => `<a href="${h}">${esc(t()[k])}</a>`).join('');
+    $('#mainnav').innerHTML = [['#/', 'nHome'], ['#/match', 'nMatch'], ['#/compare', 'nCompare'], ['#/recognition', 'nRecog'], ['#/news', 'nNews'], ['#/report', 'nReport'], ['#/ask', 'nAsk']].map(([h, k]) => `<a href="${h}">${esc(k === 'nReport' ? RDt().nav : t()[k])}</a>`).join('');
     $('#tabbar').innerHTML = NAV.map(([h, k, i]) => `<a href="${h}">${ICON[i]}<span>${esc(t()[k])}</span></a>`).join('');
     markNav();
     $('#theme').textContent = document.documentElement.dataset.theme === 'dark' ? '☀' : '☾';
@@ -435,49 +435,142 @@
         <div class="grid">${r.countries.map((c) => `<a class="card mcard" href="#/country/${c.code}"><span class="flag">${flag(c.code)}</span><h3>${esc(c.name)}</h3>${c.is_home ? `<span class="badge verified">${esc(u.homeBadge)}</span> ` : ''}<span class="badge ${fitClass(c)}">${esc(fitLabel(c))}</span><div class="meter"><i style="width:${Math.max(8, Math.min(100, c.score * 10))}%"></i></div>${c.is_home && !c.documented ? `<p class="meta">${esc(u.homeNoData)}</p>` : ''}
           <ul class="why">${c.reasons.map((x) => `<li class="ok">✓ ${esc(why(x))}</li>`).join('')}${c.gaps.map((g) => `<li class="gap">– ${esc(u.gap[g] || g)}</li>`).join('')}</ul></a>`).join('')}</div>
         <p class="meta">${esc(fill(u.mCoverage, { a: r.assessed, t: r.assessed + r.not_assessed }))}</p><div class="note">${esc(u.mNote)}</div>`;
-      reportButton(out, r, m, u, why);
+      { const holder = document.createElement('div'); holder.innerHTML = reportLink(m); out.appendChild(holder); profile.rep = { ...(profile.rep || {}), nat: profile.nat, level: m.level, budget: m.budget === 'any' ? '' : m.budget, interests: m.interests, major: m.major, langs: m.langs, goals: (m.goals || []).filter((g) => ['work', 'residency'].includes(g)).concat((m.goals || []).includes('scholarship') ? ['scholarship'] : []), where: m.where }; saveProfile(); }
     };
   }
 
 
-  // ---- Personal report: built in the browser from the student's answers + published/verified facts only. Printed or saved as PDF by the browser.
-  const REP = {
-    ar: { title: 'تقريري الشخصي', sub: 'تقرير إرشادي مبني على إجاباتك وعلى معلومات موثّقة فقط', profile: 'ملفك', nat: 'الجنسية', level: 'المرحلة', budget: 'الميزانية', langs: 'اللغات', interests: 'الاهتمامات', goals: 'الأهداف', any: 'غير محدد',
-      dest: 'أنسب الوجهات لك', majors: 'تخصصات مقترحة', next: 'خطواتك التالية',
-      steps: ['افتح صفحة كل دولة في tolab.me وراجع الشروط من مصدرها الرسمي قبل أي قرار.', 'جهّز الوثائق الأساسية (جواز السفر، الشهادات المصدّقة، اختبار اللغة إن لزم).', 'قارن بين وجهتين في صفحة «المقارنة» ثم قرّر أيهما تبدأ به.'],
-      note: 'تقرير مستقل وإرشادي. ما لم يُوثَّق بعد يظهر في المنصة بعبارة «غير موثّق بعد» ولا يُخمَّن. تحقق دائمًا من المصدر الرسمي. لا تتلقى المنصة مالًا من أي جامعة.', btn: '📄 حفظ تقريري (PDF)', date: 'التاريخ' },
-    en: { title: 'My personal report', sub: 'An advisory report based on your answers and documented facts only', profile: 'Your profile', nat: 'Nationality', level: 'Level', budget: 'Budget', langs: 'Languages', interests: 'Interests', goals: 'Goals', any: 'Any',
-      dest: 'Best-fit destinations', majors: 'Suggested majors', next: 'Your next steps',
-      steps: ['Open each country page on tolab.me and check the conditions at their official source before deciding.', 'Prepare the basics: passport, attested certificates, a language test if required.', 'Compare two destinations on the Compare page, then decide which to start with.'],
-      note: 'Independent, advisory report. Anything not yet documented shows as “not documented yet” and is never guessed. Always verify at the official source. The platform takes no money from any university.', btn: '📄 Save my report (PDF)', date: 'Date' },
+  // ---- Deep personal report (#/report): a guided questionnaire, then a reasoned report built from documented facts only.
+  const RD = {
+    ar: {
+      nav: '📄 تقرير مفصّل', title: 'تقريرك الشخصي المفصّل', intro: 'أجب عن الأسئلة التالية (دقيقتان)، وسنبني لك تقريرًا يشرح لماذا هذه الوجهات، وما الشروط، وكيف تقدّم، وما الذي لم نوثّقه بعد. لا نحفظ إجاباتك على خادمنا.',
+      s1: '١. من أنت؟', s2: '٢. ماذا تريد أن تدرس؟', s3: '٣. اللغة', s4: '٤. التمويل', s5: '٥. حياتك وخططك',
+      nat: 'جنسيتك', where: 'أين تريد الدراسة؟', any: 'لا فرق', home: 'في بلدي', abroad: 'خارج بلدي', level: 'المرحلة التي ستدرسها', gpa: 'معدلك في آخر شهادة', gpaA: 'ممتاز', gpaB: 'جيد جدًا', gpaC: 'جيد', gpaD: 'مقبول',
+      interests: 'اهتماماتك (اختر ما يناسبك)', major: 'تخصص محدد تفكر فيه (اختياري)', intake: 'متى تنوي البدء؟', soon: 'خلال 6 أشهر', year: 'خلال سنة تقريبًا', later: 'بعد أكثر من سنة',
+      langs: 'لغات تستطيع الدراسة بها', english: 'مستوى إنجليزيتك', eNone: 'لا أجيدها', eBasic: 'أساسي', eGood: 'جيد (بلا شهادة)', eCert: 'لدي شهادة معتمدة',
+      budget: 'ميزانية الرسوم الدراسية', funding: 'كيف ستموّل دراستك؟', fSelf: 'على نفقتي', fPartial: 'أحتاج منحة جزئية', fFull: 'أحتاج منحة كاملة',
+      family: 'هل ستسافر مع أسرتك؟', fAlone: 'وحدي', fSpouse: 'مع زوج/زوجة', fKids: 'مع زوجة/زوج وأطفال', plan: 'ما خطتك بعد التخرج؟', pReturn: 'العودة لبلدي', pSettle: 'الاستقرار في الخارج', pOpen: 'لم أقرر',
+      goals: 'ما الأهم لك؟', gWork: 'العمل أثناء الدراسة وبعدها', gSch: 'المنح', gRes: 'وضوح الإقامة والتأشيرة', build: 'ابنِ تقريري', needInt: 'اختر اهتمامًا واحدًا على الأقل أو تخصصًا محددًا.',
+      needHome: 'اختر جنسيتك أولًا لأن اختيارك «في بلدي».', loading: 'نحلّل إجاباتك…',
+      summary: 'الخلاصة', bestFit: 'أفضل وجهة لك', top3: 'أقرب ثلاث وجهات', keyRisk: 'أهم ما ينتبه له', profile: 'ملفك كما فهمناه', ready: 'جاهزيتك', majors: 'تخصصات مقترحة بحسب اهتماماتك', why: 'لماذا هذه الوجهة؟', check: 'ما يحتاج تحققًا', crit: 'كيف حسبنا المطابقة', file: 'ملف الدولة (من المصادر الرسمية)',
+      unis: 'جامعات للبدء منها', tests: 'اختبارات اللغة ذات الصلة', verify: 'تحقق قبل أن تقرر', compare: 'مقارنة سريعة', whyNot: 'لماذا لم تظهر وجهات أخرى؟', market: 'سوق العمل والشهادات المهنية', road: 'خارطة طريقك للتقديم', docs: 'قائمة الوثائق', ask: 'أسئلة تطرحها على الجامعة', plan: 'خطتك العملية', general: 'إرشاد عام',
+      notDoc: 'غير موثّق بعد', source: 'المصدر', fit: 'مطابقة', edit: '✎ عدّل إجاباتي', print: '📄 حفظ كـ PDF', 
+      conf: { verified: 'مؤكَّد', auto: 'أولي', sample: 'عيّنة' },
+      disclaimer: 'هذا تقرير إرشادي مستقل. «المطابقة» تقيس مدى توافق إجاباتك مع المعلومات الموثّقة في المنصة، وليست توقعًا لقبولك. ما لم نوثّقه يظهر «غير موثّق بعد» ولا نخمّنه. تحقق دائمًا من المصدر الرسمي قبل أي قرار. المنصة لا تتلقى مالًا من أي جامعة.',
+      coverage: (a, t) => `تغطي المنصة بمعلومات موثّقة ${a} دولة من ${t} حاليًا، ونضيف المزيد باستمرار.`, today: 'تاريخ التقرير', growth: 'نمو الطلب المتوقع', marketNote: 'بيانات مرجعية من سوق العمل الأمريكي',
+      yes: 'يناسبك', partial: 'جزئي', bad: 'لا يناسب', unknown: 'غير موثّق', kinds: { strength: '✓ نقطة قوة', risk: '⚠ انتبه', tip: '💡 نصيحة' },
+    },
+    en: {
+      nav: '📄 Detailed report', title: 'Your detailed personal report', intro: 'Answer a few questions (2 minutes) and we will build a report explaining why these destinations, the conditions, how to apply, and what we have not documented yet. Your answers are not stored on our server.',
+      s1: '1. Who are you?', s2: '2. What do you want to study?', s3: '3. Language', s4: '4. Funding', s5: '5. Your life and plans',
+      nat: 'Nationality', where: 'Where do you want to study?', any: 'Either', home: 'In my country', abroad: 'Abroad', level: 'Level to study', gpa: 'Grades in your last certificate', gpaA: 'Excellent', gpaB: 'Very good', gpaC: 'Good', gpaD: 'Acceptable',
+      interests: 'Your interests', major: 'A specific major (optional)', intake: 'When do you plan to start?', soon: 'Within 6 months', year: 'In about a year', later: 'In over a year',
+      langs: 'Languages you can study in', english: 'Your English level', eNone: 'None', eBasic: 'Basic', eGood: 'Good (no certificate)', eCert: 'I hold a certificate',
+      budget: 'Tuition budget', funding: 'How will you fund it?', fSelf: 'Self-funded', fPartial: 'Partial scholarship', fFull: 'Full scholarship',
+      family: 'Travelling with family?', fAlone: 'Alone', fSpouse: 'With spouse', fKids: 'With spouse and children', plan: 'Plan after graduating', pReturn: 'Return home', pSettle: 'Settle abroad', pOpen: 'Undecided',
+      goals: 'What matters most?', gWork: 'Work during/after study', gSch: 'Scholarships', gRes: 'Clear residency/visa', build: 'Build my report', needInt: 'Pick at least one interest or a specific major.',
+      needHome: 'Choose your nationality first, since you picked “in my country”.', loading: 'Analysing your answers…',
+      summary: 'Summary', bestFit: 'Best-fit destination', top3: 'Closest three', keyRisk: 'Main thing to watch', profile: 'Your profile as we understood it', ready: 'Your readiness', majors: 'Majors suggested by your interests', why: 'Why this destination?', check: 'Needs checking', crit: 'How we scored it', file: 'Country file (official sources)',
+      unis: 'Universities to start from', tests: 'Relevant language tests', verify: 'Verify before deciding', compare: 'Quick comparison', whyNot: 'Why other destinations did not appear', market: 'Job market and professional certifications', road: 'Your application roadmap', docs: 'Document checklist', ask: 'Questions to ask the university', plan: 'Your action plan', general: 'General guidance',
+      notDoc: 'Not documented yet', source: 'Source', fit: 'Fit', edit: '✎ Edit my answers', print: '📄 Save as PDF',
+      conf: { verified: 'Confirmed', auto: 'Preliminary', sample: 'Sample' },
+      disclaimer: 'Independent advisory report. “Fit” measures how your answers match documented information on the platform; it is not a prediction of admission. Anything undocumented shows “not documented yet” and is never guessed. Always verify at the official source. The platform takes no money from any university.',
+      coverage: (a, t) => `The platform currently documents ${a} of ${t} countries and keeps adding more.`, today: 'Report date', growth: 'Projected demand growth', marketNote: 'Reference data from the US job market',
+      yes: 'Fits', partial: 'Partly', bad: 'Does not fit', unknown: 'Not documented', kinds: { strength: '✓ Strength', risk: '⚠ Watch out', tip: '💡 Tip' },
+    },
   };
-  function reportButton(out, r, m, u, why) {
-    const R = REP[lang] || REP.en;
-    const btn = document.createElement('button');
-    btn.className = 'btn'; btn.style.margin = '14px 0'; btn.textContent = R.btn;
-    btn.onclick = () => {
-      const list = (keys, dict) => keys.map((k) => esc((dict || {})[k] || k)).join('، ') || esc(R.any);
-      const levelName = m.level ? (u[m.level] || m.level) : R.any;
-      const budgetName = (u.budget && u.budget[m.budget || 'any']) || R.any;
-      const top = r.countries.slice(0, 5);
-      let el = document.getElementById('rep'); if (!el) { el = document.createElement('div'); el.id = 'rep'; document.body.appendChild(el); }
-      el.innerHTML = `<h1>${esc(R.title)} — «${esc(u.brand || 'طلاب')}»</h1><p class="meta">${esc(R.sub)} · ${esc(R.date)}: ${new Date().toLocaleDateString(lang)}</p>
-        <h2>${esc(R.profile)}</h2><table class="rt">
-        <tr><th>${esc(R.nat)}</th><td>${profile.nat ? esc(countryName(profile.nat)) : esc(R.any)}</td></tr>
-        <tr><th>${esc(R.level)}</th><td>${esc(levelName)}</td></tr>
-        <tr><th>${esc(R.budget)}</th><td>${esc(budgetName)}</td></tr>
-        <tr><th>${esc(R.langs)}</th><td>${(m.langs || []).map((l) => esc(window.LANG_NAMES[l] || l)).join('، ') || esc(R.any)}</td></tr>
-        <tr><th>${esc(R.interests)}</th><td>${list(m.interests || [], u.int)}</td></tr>
-        <tr><th>${esc(R.goals)}</th><td>${list(m.goals || [], u.goal)}</td></tr></table>
-        <h2>${esc(R.dest)}</h2>${top.map((c) => `<div class="rc"><h3>${flag(c.code)} ${esc(c.name)} — ${esc(fitLabel(c))}</h3><ul>${c.reasons.map((x) => `<li>✓ ${esc(why(x))}</li>`).join('')}${c.gaps.map((g) => `<li>– ${esc(u.gap[g] || g)}</li>`).join('')}</ul></div>`).join('')}
-        ${r.majors.length ? `<h2>${esc(R.majors)}</h2><p>${r.majors.slice(0, 8).map((x) => esc(x.name)).join('، ')}</p>` : ''}
-        <h2>${esc(R.next)}</h2><ol>${R.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
-        <p class="rnote">${esc(R.note)}</p><p class="rfoot">tolab.me</p>`;
-      document.body.classList.add('printing');
-      window.print();
-      setTimeout(() => document.body.classList.remove('printing'), 500);
+  const RDt = () => (lang === 'ar' ? RD.ar : RD.en);
+  function reportLink(m) {
+    return `<a class="btn" style="margin:14px 0;display:inline-block" href="#/report/run" id="goreport">${esc(RDt().nav)}</a>`;
+  }
+  async function reportPage(run) {
+    const R = RDt(), u = t(), saved = profile.rep || {};
+    const opt = (v, label, cur) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(label)}</option>`;
+    const chk = (name, items, cur = []) => items.map(([v, label]) => `<label class="ck"><input type="checkbox" name="${name}" value="${esc(v)}" ${cur.includes(v) ? 'checked' : ''}> <span>${esc(label)}</span></label>`).join('');
+    const langItems = ['en', 'ar', 'fr', 'de', 'es', 'zh', 'hi'].map((l) => [l, window.LANG_NAMES[l]]);
+    const form = () => `${backLink()}<h1>${esc(R.title)}</h1><p class="meta">${esc(R.intro)}</p>
+      <form id="rf" class="card mform">
+        <fieldset><legend>${esc(R.s1)}</legend>
+          <label>${esc(R.nat)}${countrySelect('r-nat', saved.nat || profile.nat || '', u.chooseCountry)}</label>
+          <div class="form two"><label>${esc(R.level)}<select name="level">${opt('', u.anyLevel, saved.level || '')}${opt('bachelor', u.bachelor, saved.level)}${opt('master', u.master, saved.level)}${opt('doctorate', u.doctorate, saved.level)}</select></label>
+          <label>${esc(R.gpa)}<select name="gpa">${opt('', '—', saved.gpa || '')}${opt('a', R.gpaA, saved.gpa)}${opt('b', R.gpaB, saved.gpa)}${opt('c', R.gpaC, saved.gpa)}${opt('d', R.gpaD, saved.gpa)}</select></label></div>
+          <div class="cks">${[['any', R.any], ['home', R.home], ['abroad', R.abroad]].map(([v, l]) => `<label class="ck"><input type="radio" name="where" value="${v}" ${(saved.where || 'any') === v ? 'checked' : ''}> <span>${esc(l)}</span></label>`).join('')}</div></fieldset>
+        <fieldset><legend>${esc(R.s2)}</legend><div class="cks">${chk('interests', Object.entries(u.int), saved.interests)}</div>
+          <label>${esc(R.major)}${majorSelect('r-major', saved.major || '', u.anyMajor)}</label>
+          <label>${esc(R.intake)}<select name="intake">${opt('soon', R.soon, saved.intake)}${opt('year', R.year, saved.intake || 'year')}${opt('later', R.later, saved.intake)}</select></label></fieldset>
+        <fieldset><legend>${esc(R.s3)}</legend><div class="cks">${chk('langs', langItems, saved.langs)}</div>
+          <label>${esc(R.english)}<select name="english">${opt('', '—', saved.english || '')}${opt('none', R.eNone, saved.english)}${opt('basic', R.eBasic, saved.english)}${opt('good', R.eGood, saved.english)}${opt('cert', R.eCert, saved.english)}</select></label></fieldset>
+        <fieldset><legend>${esc(R.s4)}</legend>
+          <div class="form two"><label>${esc(R.budget)}<select name="budget">${Object.entries(u.budget).map(([k, v]) => opt(k === 'any' ? '' : k, v, saved.budget || '')).join('')}</select></label>
+          <label>${esc(R.funding)}<select name="funding">${opt('self', R.fSelf, saved.funding || 'self')}${opt('partial', R.fPartial, saved.funding)}${opt('full', R.fFull, saved.funding)}</select></label></div></fieldset>
+        <fieldset><legend>${esc(R.s5)}</legend>
+          <div class="form two"><label>${esc(R.family)}<select name="family">${opt('alone', R.fAlone, saved.family || 'alone')}${opt('spouse', R.fSpouse, saved.family)}${opt('kids', R.fKids, saved.family)}</select></label>
+          <label>${esc(R.plan)}<select name="plan">${opt('open', R.pOpen, saved.plan || 'open')}${opt('return', R.pReturn, saved.plan)}${opt('settle', R.pSettle, saved.plan)}</select></label></div>
+          <div class="cks">${chk('goals', [['work', R.gWork], ['scholarship', R.gSch], ['residency', R.gRes]], saved.goals)}</div></fieldset>
+        <div class="row"><button class="btn">${esc(R.build)}</button></div></form><div id="rres"></div>`;
+    $('#app').innerHTML = form();
+    const f = $('#rf');
+    const read = () => {
+      const vals = (n) => [...f.querySelectorAll(`[name=${n}]:checked`)].map((x) => x.value);
+      return { nat: $('#r-nat').value, level: f.level.value, gpa: f.gpa.value, where: f.querySelector('[name=where]:checked')?.value || 'any', interests: vals('interests'), major: $('#r-major').value, intake: f.intake.value,
+        langs: vals('langs'), english: f.english.value, budget: f.budget.value, funding: f.funding.value, family: f.family.value, plan: f.plan.value, goals: vals('goals') };
     };
-    out.appendChild(btn);
+    const go = async () => {
+      const a = read(); profile.rep = a; profile.nat = a.nat || profile.nat; saveProfile();
+      const out = $('#rres');
+      if (!a.interests.length && !a.major) { out.innerHTML = `<div class="note">${esc(R.needInt)}</div>`; return; }
+      if (a.where === 'home' && !a.nat) { out.innerHTML = `<div class="note">${esc(R.needHome)}</div>`; return; }
+      out.innerHTML = `<p class="meta">${esc(R.loading)}</p>`;
+      const qs = Object.entries({ ...a, interests: a.interests.join(','), langs: a.langs.join(','), goals: a.goals.join(','), home: a.nat }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+      const d = await api(`/report?${qs}`);
+      out.innerHTML = renderReport(d, R);
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('#r-print').onclick = () => { document.querySelectorAll('#rres details').forEach((x) => { x.open = true; }); document.body.classList.add('print-report'); window.print(); setTimeout(() => document.body.classList.remove('print-report'), 800); };
+      $('#r-edit').onclick = () => { f.scrollIntoView({ behavior: 'smooth' }); };
+    };
+    f.onsubmit = (e) => { e.preventDefault(); go().catch(() => { $('#rres').innerHTML = `<div class="note">${esc(t().errLoad)}</div>`; }); };
+    if (run && (saved.interests?.length || saved.major)) setTimeout(() => f.requestSubmit(), 0);
+  }
+  function renderReport(d, R) {
+    const u = t(), L2 = (x) => esc(x);
+    const stat = (s) => ({ ok: ['✓', 'ok', R.yes], partial: ['◐', 'partial', R.partial], bad: ['✗', 'bad', R.bad], unknown: ['?', 'unknown', R.unknown] }[s] || ['?', 'unknown', R.unknown]);
+    const dest = d.destinations;
+    if (!dest.length) return `<div class="note">${esc(R.notDoc)}</div>`;
+    const best = dest[0], risk = d.readiness.find((x) => x.kind === 'risk');
+    const pr = d.profile, lvl = pr.level ? (u[pr.level] || pr.level) : '—';
+    const row = (k, v) => `<tr><th>${L2(k)}</th><td>${v || '—'}</td></tr>`;
+    const intNames = (pr.interests || []).map((k) => u.int[k] || k).join('، ');
+    const meter = (p) => `<div class="rmeter" role="img" aria-label="${p}%"><i style="width:${p}%"></i><b>${p}%</b></div>`;
+    const confTag = (c) => `<span class="badge ${c === 'verified' ? 'verified' : c === 'auto' ? 'auto' : 'fb'}">${L2(R.conf[c] || c)}</span>`;
+    const srcLink = (f) => f.source_url ? `<a href="${safeUrl(f.source_url)}" target="_blank" rel="noopener noreferrer">${L2(R.source)}: ${L2(f.source_name || f.source_url.replace(/^https?:\/\//, '').slice(0, 40))} ↗</a>` : (f.source_name ? `${L2(R.source)}: ${L2(f.source_name)}` : '');
+    return `<article class="rpt" id="rpt">
+      <header class="rhead"><h2>${L2(R.title)} — «طلاب»</h2><p class="meta">${L2(R.today)}: ${L2(d.generated)} · tolab.me</p>
+        <div class="rbar noprint"><button class="btn" id="r-print" type="button">${L2(R.print)}</button> <button class="btn sec" id="r-edit" type="button">${L2(R.edit)}</button></div></header>
+      <section class="rsum card"><h3>${L2(R.summary)}</h3>
+        <p><b>${L2(R.bestFit)}:</b> ${flag(best.code)} ${L2(best.name)} — ${best.percent}% (${L2(best.label)})</p>
+        <p><b>${L2(R.top3)}:</b> ${dest.slice(0, 3).map((x) => `${flag(x.code)} ${L2(x.name)}`).join(' · ')}</p>
+        ${risk ? `<p><b>${L2(R.keyRisk)}:</b> ${L2(risk.text)}</p>` : ''}</section>
+      <section><h3>${L2(R.profile)}</h3><table class="rt">
+        ${row(R.nat, pr.nat ? L2(countryName(pr.nat)) : '')}${row(R.level, L2(lvl))}${row(R.gpa, L2(pr.gpa))}${row(R.interests.replace(/\s*[(（].*$/, ''), L2(intNames))}${row(R.budget, L2(pr.budget))}</table></section>
+      <section><h3>${L2(R.ready)}</h3><ul class="rrd">${d.readiness.map((x) => `<li class="${x.kind}"><b>${L2(R.kinds[x.kind])}</b> ${L2(x.text)}</li>`).join('')}</ul></section>
+      ${d.majors.suggested.length ? `<section><h3>${L2(R.majors)}</h3><p>${d.majors.suggested.map((m) => `<span class="chip">${L2(m.name)}</span>`).join(' ')}</p></section>` : ''}
+      ${dest.map((x) => `<section class="rdest card"><div class="rtop"><span class="rk">${x.rank}</span><h3>${flag(x.code)} ${L2(x.name)}</h3><span class="badge ${x.percent >= 75 ? 'verified' : x.percent >= 50 ? 'auto' : 'fb'}">${L2(x.label)}</span></div>${meter(x.percent)}
+        ${x.why_yes.length ? `<h4>${L2(R.why)}</h4><ul>${x.why_yes.map((s) => `<li>✓ ${L2(s)}</li>`).join('')}</ul>` : ''}
+        ${x.why_check.length ? `<h4>${L2(R.check)}</h4><ul>${x.why_check.map((s) => `<li>– ${L2(s)}</li>`).join('')}</ul>` : ''}
+        <details><summary>${L2(R.crit)}</summary><table class="rt">${x.criteria.map((c) => { const [ic, cl, tx] = stat(c.status); return `<tr><th>${L2(c.label)}</th><td><span class="rs ${cl}">${ic} ${L2(tx)}</span> <small>${c.points}/${c.max}</small><br><small>${L2(c.detail)}</small></td></tr>`; }).join('')}</table></details>
+        <details ${x.rank === 1 ? 'open' : ''}><summary>${L2(R.file)} (${x.documented_categories}/${x.total_categories})</summary>
+          ${x.dossier.map((c) => `<div class="rcat"><h5>${L2(c.label)}</h5>${c.documented ? c.facts.map((f) => `<p>${confTag(f.confidence)} ${L2(f.text)}<br><small>${srcLink(f)}</small></p>`).join('') : `<p class="empty">${L2(R.notDoc)}</p>`}</div>`).join('')}</details>
+        ${x.universities.length ? `<details><summary>${L2(R.unis)}</summary><ul>${x.universities.map((q) => `<li><a href="${safeUrl(q.url)}" target="_blank" rel="noopener noreferrer">${L2(q.name)}</a>${q.rank ? ` <small>(${L2(q.system || '')} ${L2(q.rank)})</small>` : ''}</li>`).join('')}</ul></details>` : ''}
+        ${x.language_tests.length ? `<details><summary>${L2(R.tests)}</summary><ul>${x.language_tests.map((q) => `<li><b>${L2(q.name)}</b>: ${L2(q.accepted)}${q.url ? ` <a href="${safeUrl(q.url)}" target="_blank" rel="noopener noreferrer">↗</a>` : ''}</li>`).join('')}</ul></details>` : ''}
+        ${x.verify.length ? `<h4>${L2(R.verify)}</h4><ul>${x.verify.map((s) => `<li>🔎 ${L2(s)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
+      ${d.matrix.length ? `<section><h3>${L2(R.compare)}</h3><div class="rscroll"><table class="rt"><tr><th></th>${dest.slice(0, 3).map((x) => `<th>${flag(x.code)} ${L2(x.name)}</th>`).join('')}</tr>${d.matrix.map((r) => `<tr><th>${L2(r.row)}</th>${r.cells.map((c) => `<td>${L2(c)}</td>`).join('')}</tr>`).join('')}</table></div></section>` : ''}
+      ${d.why_not.length ? `<section><h3>${L2(R.whyNot)}</h3><ul>${d.why_not.map((w) => `<li><b>${flag(w.code)} ${L2(w.name)}</b> (${w.percent}%): ${L2(w.reason)}</li>`).join('')}</ul></section>` : ''}
+      ${d.market ? `<section><h3>${L2(R.market)}</h3><p>${L2(d.market.major)}: ${L2(d.market.title)} — ${L2(R.growth)} ${d.market.growth}% (${L2(d.market.period)}). <small>${L2(R.marketNote)} · <a href="${safeUrl(d.market.url)}" target="_blank" rel="noopener noreferrer">${L2(R.source)} ↗</a></small></p>${d.certifications.length ? `<ul>${d.certifications.map((c) => `<li><b>${L2(c.name)}</b> — ${L2(c.body)}</li>`).join('')}</ul>` : ''}</section>` : ''}
+      <section><h3>${L2(R.road)} <span class="badge fb">${L2(R.general)}</span></h3><ol class="rroad">${d.roadmap.map((s) => `<li><b>${L2(s.when)} — ${L2(s.title)}</b><br>${L2(s.text)}</li>`).join('')}</ol></section>
+      <section><h3>${L2(R.docs)} <span class="badge fb">${L2(R.general)}</span></h3><ul>${d.documents.map((s) => `<li>☐ ${L2(s)}</li>`).join('')}</ul></section>
+      <section><h3>${L2(R.ask)}</h3><ol>${d.ask.map((s) => `<li>${L2(s)}</li>`).join('')}</ol></section>
+      <section><h3>${L2(R.plan)}</h3><ul>${d.plan.map((s) => `<li>${L2(s)}</li>`).join('')}</ul></section>
+      <p class="rnote">${L2(R.disclaimer)} ${L2(R.coverage(d.coverage.assessed, d.coverage.total))}</p><p class="rfoot">tolab.me</p></article>`;
   }
 
   // ---- Comparison pages: #/compare/<country|major|test>/<A>/<B>
@@ -678,6 +771,7 @@
       if (kind === 'country' && arg) await country(arg);
       else if (kind === 'major' && arg) await major(arg);
       else if (kind === 'match') await matchPage(arg === 'run');
+      else if (kind === 'report') await reportPage(arg === 'run');
       else if (kind === 'news') await newsPage(arg);
       else if (kind === 'me') await mePage();
       else if (kind === 'recognition') { const [, , f, tt, pp] = location.hash.split('/'); await recognition(/^[A-Za-z]{2}$/.test(f || '') ? f.toUpperCase() : '', /^[A-Za-z]{2}$/.test(tt || '') ? tt.toUpperCase() : '', /^[a-z]+$/.test(pp || '') ? pp : ''); }

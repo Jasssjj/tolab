@@ -81,15 +81,56 @@
   const levelChips = () => `<div class="lvls" role="group" aria-label="${esc(t().lvlT)}"><span class="meta">${esc(t().lvlT)}</span>${['bachelor', 'master', 'doctorate'].map((k) => `<span class="lvl">${esc(t()[k])}</span>`).join('')}${[t().lvlDip, t().lvlCert].map((k) => `<span class="lvl off" aria-disabled="true">${esc(k)} <small>${esc(t().soon)}</small></span>`).join('')}</div>`;
   const howCard = () => `<section class="card how rv"><h3>${esc(t().howT)}</h3><ul class="plain"><li><span class="badge verified">${esc(t().verified)}</span> ${esc(t().howV)}</li><li><span class="badge auto">${esc(t().auto)}</span> ${esc(t().howA)}</li><li><span class="badge sample">${esc(t().sample)}</span> ${esc(t().howS)}</li></ul><p class="meta">${esc(t().howN)}</p></section>`;
   const startCards = () => `<h2 class="rv">${esc(t().startT)}</h2><div class="starts rv">${[['st1', '#/discover'], ['st2', '#/match'], ['st3', '#/match']].map(([k, h], i) => { const [a, b] = t()[k].split('|'); return `<a class="card start" href="${h}"><span class="n" aria-hidden="true">${i + 1}</span><b>${esc(a)}</b><small>${esc(b)}</small></a>`; }).join('')}</div>`;
+
+  // ---- Home motion: rotating destination line + country marquee (real covered countries only; respects reduced motion)
+  const RT = { ar: 'وجهتك القادمة قد تكون', en: 'Your next destination could be', fr: 'Votre prochaine destination ?', de: 'Dein nächstes Ziel?', es: 'Tu próximo destino', zh: '你的下一站', hi: 'आपकी अगली मंज़िल' };
+  const rotLine = (cs) => `<p class="rot"><span>${esc(RT[lang] || RT.en)}</span> <b class="rot-w" id="rotw">${esc(cs[0] ? cs[0].name : '')}</b></p>`;
+  const marquee = (cs) => {
+    const chip = (c, dup) => `<a class="mq-chip" href="#/country/${c.code}"${dup ? ' tabindex="-1"' : ''}><i>${esc(c.code)}</i>${esc(c.name)}</a>`;
+    return `<div class="mq" role="region" aria-label="${esc(t().featured)}"><div class="mq-track"><span>${cs.map((c) => chip(c, false)).join('')}</span><span aria-hidden="true">${cs.map((c) => chip(c, true)).join('')}</span></div></div>`;
+  };
+  let rotTimer;
+  const startRotator = (cs) => {
+    clearInterval(rotTimer); const el = $('#rotw'); if (!el || cs.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    rotTimer = setInterval(() => {
+      if (!document.body.contains(el)) { clearInterval(rotTimer); return; }
+      i = (i + 1) % cs.length; el.classList.add('out');
+      setTimeout(() => { el.textContent = cs[i].name; el.classList.remove('out'); }, 280);
+    }, 2400);
+  };
+
+  // ---- More life on the home page: floating study icons, rotating search examples, count-up numbers, scroll progress bar
+  const floaters = () => {
+    const ic = { cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>', plane: '<path d="M21 3L3 10l7 3 3 7z"/>', book: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M8 7h7"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>' };
+    return `<div class="fl" aria-hidden="true">${['cap', 'plane', 'book', 'globe'].map((k, i) => `<svg class="fl${i}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`).join('')}</div>`;
+  };
+  const PH = { ar: ['ماجستير في ألمانيا بمنحة', 'هندسة في تركيا', 'طب في الصين', 'دكتوراه في كندا', 'معادلة شهادتي'], en: ['Master’s in Germany with a scholarship', 'Engineering in Türkiye', 'Medicine in China', 'PhD in Canada', 'Recognition of my degree'] };
+  let phTimer;
+  const startPlaceholder = () => {
+    clearInterval(phTimer); const q = $('#q'), list = PH[lang]; if (!q || !list || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const base = q.placeholder; let i = -1;
+    phTimer = setInterval(() => {
+      if (!document.body.contains(q)) { clearInterval(phTimer); return; }
+      if (document.activeElement === q || q.value) return;
+      i = (i + 1) % (list.length + 1); q.placeholder = i === list.length ? base : list[i];
+    }, 2600);
+  };
+  (() => {
+    const bar = document.createElement('div'); bar.id = 'sp'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    let tick = false;
+    addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; tick = false; }); }, { passive: true });
+  })();
   async function home() {
     const covered = meta.countries.filter((c) => c.wave).sort((x, y) => x.wave - y.wave || x.name.localeCompare(y.name, lang)).slice(0, 20);
     const live = profile.live || { interests: [], budget: '', level: '', where: '' };
     const chip = (grp, v, label, on) => `<button type="button" class="tg ${on ? 'on' : ''}" data-g="${grp}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
     const nCov = covered.length;
     $('#app').innerHTML = `
-      <section class="hero2"><div>
-        <span class="eyebrow">${meta.countries.length} ${esc(t().sCountries)} · ${meta.majors.length} ${esc(t().sMajors)} · ${esc(t().sourcedEvery)}</span>
+      <section class="hero2">${floaters()}<div>
+        <span class="eyebrow"><b class="cu" data-to="${meta.countries.length}">${meta.countries.length}</b> ${esc(t().sCountries)} · <b class="cu" data-to="${meta.majors.length}">${meta.majors.length}</b> ${esc(t().sMajors)} · ${esc(t().sourcedEvery)}</span>
         <h1>${esc(t().h1)}<span class="d">.</span></h1>
+        ${rotLine(covered)}
         <p class="intro">${esc(t().intro)}</p><p class="scope">${esc(t().scope)}</p>
         ${reportBanner()}
         <div class="search hs"><input id="q" type="search" placeholder="${esc(t().search)}" autocomplete="off" aria-label="${esc(t().search)}"><div id="res" class="results" hidden></div></div>
@@ -101,6 +142,7 @@
           <a class="chip" href="#/recognition">${esc(t().iRecog)}</a><a class="chip" href="#/compare">${esc(t().iCmp)}</a><a class="chip" href="#/ask">${esc(t().iAsk)}</a><a class="chip" href="#/discover">${esc(t().dcCta)}</a><a class="chip" href="#/paths">${esc(t().pthT)}</a></div>
         <div class="trust"><span class="badge verified">${esc(t().verified)}</span><span class="badge auto">${esc(t().auto)}</span><span class="badge sample">${esc(t().sample)}</span></div>
       </div></section>
+      ${marquee(covered)}
       ${startCards()}
       <section class="card live rv"><h3>${esc(t().liveT)}</h3><p class="meta">${esc(t().liveH)}</p>
         <div class="cks">${LIVE_INTERESTS.map((k) => chip('i', k, t().int[k], live.interests.includes(k))).join('')}</div>
@@ -114,7 +156,7 @@
       ${howCard()}
       <h2 class="rv">${esc(t().featured)} <span class="meta num">(${nCov})</span></h2><p class="meta">${esc(t().featuredHint)}</p>
       <div class="grid">${covered.map((c, i) => `<a class="card rv" style="transition-delay:${i * 30}ms" href="#/country/${c.code}"><span class="stamp" aria-hidden="true">${esc(c.code)}</span><h3>${esc(c.name)}</h3><div class="meta num">${c.universities_count} ${esc(t().uniCount)}</div><div class="cov ${c.coverage}">${esc(t().cov[c.coverage])}</div><div class="cbar" role="img" aria-label="${c.cats_count}/9"><i style="width:${Math.round(Math.min(9, c.cats_count) / 9 * 100)}%"></i></div></a>`).join('')}</div>`;
-    reveal();
+    reveal(); startRotator(covered); startPlaceholder(); document.querySelectorAll('.cu').forEach((el) => countUp(el, +el.dataset.to));
     document.querySelectorAll('[data-intent]').forEach((a) => a.addEventListener('click', () => {
       const m = profile.match || {}; const k = a.dataset.intent;
       if (k === 'afford') { m.budget = 'low'; } else if (k === 'schol') { m.goals = [...new Set([...(m.goals || []), 'scholarship'])]; } else { m.goals = [...new Set([...(m.goals || []), 'residency'])]; }

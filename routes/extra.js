@@ -156,9 +156,10 @@ module.exports = (app, ctx) => {
   // Anonymous demand signals. Stores only kind + country + topic (no IP, no contact). Rate-limited per IP in memory.
   app.post('/api/interest', (req, res) => {
     const b = req.body || {}, kind = String(b.kind || ''), country = b.country ? String(b.country).toUpperCase() : null, topic = b.topic ? String(b.topic) : null;
-    if (!['apply', 'notify'].includes(kind)) return res.status(400).json({ error: 'bad_kind' });
+    const SVC = ['svc_report', 'svc_pack', 'svc_check'], TIERS = ['free', 'low', 'mid', 'high'];   // demand test for planned paid services: price tier the visitor finds fair
+    if (!['apply', 'notify', ...SVC].includes(kind)) return res.status(400).json({ error: 'bad_kind' });
     if (country !== null && (!/^[A-Z]{2}$/.test(country) || !countryExists(country))) return res.status(400).json({ error: 'bad_country' });
-    if (topic !== null && !CATEGORIES.includes(topic)) return res.status(400).json({ error: 'bad_topic' });
+    if (topic !== null && !(SVC.includes(kind) ? TIERS : CATEGORIES).includes(topic)) return res.status(400).json({ error: 'bad_topic' });
     if (limited(`int:${req.ip}`, 12, 10 * 60 * 1000)) return res.status(429).json({ error: 'slow_down' });
     db.prepare('INSERT INTO interest (kind,country,topic) VALUES (?,?,?)').run(kind, country, topic);
     res.json({ ok: true });

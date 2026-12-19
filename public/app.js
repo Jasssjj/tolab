@@ -95,7 +95,7 @@
         <div class="search hs"><input id="q" type="search" placeholder="${esc(t().search)}" autocomplete="off" aria-label="${esc(t().search)}"><div id="res" class="results" hidden></div></div>
         ${levelChips()}
         <a class="btn xl" href="#/match">${esc(t().cta1)}</a>
-        <p class="indep">${esc(t().indep)}</p>${safetyChip()}
+        <p class="indep">${esc(t().indep)}</p>${safetyChip()} ${servicesChip()}
         <div class="intents" role="group" aria-label="${esc(t().iAsk)}">
           <a class="chip" href="#/match" data-intent="afford">${esc(t().iAfford)}</a><a class="chip" href="#/match" data-intent="schol">${esc(t().iSchol)}</a><a class="chip" href="#/match" data-intent="stay">${esc(t().iStay)}</a>
           <a class="chip" href="#/recognition">${esc(t().iRecog)}</a><a class="chip" href="#/compare">${esc(t().iCmp)}</a><a class="chip" href="#/ask">${esc(t().iAsk)}</a><a class="chip" href="#/discover">${esc(t().dcCta)}</a><a class="chip" href="#/paths">${esc(t().pthT)}</a></div>
@@ -801,6 +801,45 @@
       <h2>${esc(S.h2)}</h2><section class="card"><ul class="plain">${S.do.map((x) => `<li>✓ ${esc(x)}</li>`).join('')}</ul></section>
       <p class="note">${esc(S.note)}</p><a class="btn xl" href="#/report">${esc(S.cta)} ${arrow()}</a>`;
   }
+
+  // ---- Planned paid services (#/services): anonymous demand test. Nothing is sold yet; we only record kind + nationality + price tier.
+  const SVCD = {
+    ar: { nav: 'الخدمات القادمة', title: 'خدمات قادمة لمساعدتك', intro: 'نعمل على ثلاث خدمات اختيارية. لم نفعّلها بعد ولا نأخذ منك أي مال الآن. اختر ما يهمك وما تراه سعرًا عادلًا، فنبني ما يحتاجه الطلبة فعلًا. لا نطلب اسمك ولا بريدك.',
+      nat: 'جنسيتي (اختياري)', go: 'أريد هذه الخدمة', done: 'شكرًا، سجّلنا اهتمامك دون أي بيانات شخصية.', price: 'ما السعر الذي تراه عادلًا؟',
+      tiers: { free: 'لا أدفع', low: 'الأدنى', mid: 'الأوسط', high: 'الأعلى' },
+      s: [
+        { k: 'svc_report', h: 'التقرير الموسّع', d: 'يمتد من تقريرك المجاني: خطة زمنية بالأشهر، قائمة مستنداتك، ميزانية تقديرية، ومنح مناسبة لملفك، من مصادر رسمية فقط، ملف PDF تحفظه.', p: ['—', '3$', '5$', '8$'] },
+        { k: 'svc_pack', h: 'حزمة ملف التقديم لدولة', d: 'قوالب جاهزة (سيرة ذاتية، خطاب دافع، طلب توصية) وجدول مواعيد وقائمة مستندات للدولة التي تختارها. تقدّم أنت بنفسك، ولا نَعِد بقبول.', p: ['—', '7$', '10$', '12$'] },
+        { k: 'svc_check', h: 'مدقق عروض الوكالات', d: 'تلصق عرض وكالة أو إعلانها، فنُظهر لك علامات الخطر فيه، ونقارن أرقامه بالرسوم الرسمية الموثّقة عندنا، ونعطيك أسئلة تسألها لهم قبل أن تدفع. لا نتهم أي جهة.', p: ['—', '2$', '3$', '5$'] }],
+      note: 'لا نضمن قبولًا ولا منحة، ولا نتقاضى مالًا من أي جامعة أو وكالة. الأسعار تقديرية وقد تتغير.' },
+    en: { nav: 'Upcoming services', title: 'Upcoming services to help you', intro: 'We are working on three optional services. They are not live yet and we take no money now. Tell us which matters to you and what price feels fair so we build what students actually need. We do not ask for your name or email.',
+      nat: 'My nationality (optional)', go: 'I want this service', done: 'Thank you, your interest was recorded with no personal data.', price: 'What price feels fair?',
+      tiers: { free: 'I would not pay', low: 'Lowest', mid: 'Middle', high: 'Highest' },
+      s: [
+        { k: 'svc_report', h: 'Extended report', d: 'Builds on your free report: a month-by-month timeline, your document list, an estimated budget and scholarships that fit your profile, from official sources only, as a PDF you keep.', p: ['—', '$3', '$5', '$8'] },
+        { k: 'svc_pack', h: 'Application pack for one country', d: 'Ready templates (CV, motivation letter, reference request), a deadline schedule and document list for the country you choose. You apply yourself; we promise no admission.', p: ['—', '$7', '$10', '$12'] },
+        { k: 'svc_check', h: 'Agency offer checker', d: 'Paste an agency offer or ad and we show the red flags in it, compare its numbers with the official fees we have documented, and give you questions to ask before paying. We accuse no one.', p: ['—', '$2', '$3', '$5'] }],
+      note: 'We guarantee no admission or scholarship and take no money from any university or agency. Prices are estimates and may change.' } };
+  const SVCt = () => SVCD[lang] || SVCD.en;
+  const servicesChip = () => `<a class="chip" href="#/services" style="margin-top:10px;display:inline-block">★ ${esc(SVCt().nav)}</a>`;
+  function servicesPage() {
+    const S = SVCt();
+    const natOpt = meta.countries.map((c) => `<option value="${c.code}">${esc(c.name)}</option>`).join('');
+    $('#app').innerHTML = `${backLink()}<h1>${esc(S.title)}</h1><p class="intro">${esc(S.intro)}</p>
+      <label class="meta">${esc(S.nat)} <select id="sv-nat"><option value="">—</option>${natOpt}</select></label>
+      <div style="display:grid;gap:12px;margin-top:12px">${S.s.map((x) => `<section class="card" data-svc="${x.k}"><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p><p class="meta">${esc(S.price)}</p>
+        <div class="lvls" role="group">${['free', 'low', 'mid', 'high'].map((tk, i) => `<button type="button" class="tg ${tk === 'mid' ? 'on' : ''}" data-tier="${tk}" aria-pressed="${tk === 'mid'}">${esc(S.tiers[tk])}${i ? ' · ' + esc(x.p[i]) : ''}</button>`).join('')}</div>
+        <button class="btn" style="margin-top:10px" data-go>${esc(S.go)}</button> <small class="sv-out"></small></section>`).join('')}</div>
+      <p class="note">${esc(S.note)}</p>`;
+    document.querySelectorAll('[data-svc]').forEach((card) => {
+      card.querySelectorAll('[data-tier]').forEach((b) => b.onclick = () => card.querySelectorAll('[data-tier]').forEach((o) => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', on); }));
+      card.querySelector('[data-go]').onclick = async (e) => {
+        const tier = card.querySelector('[data-tier].on')?.dataset.tier || 'mid';
+        e.target.disabled = true; const ok = await signal(card.dataset.svc, $('#sv-nat').value, tier);
+        card.querySelector('.sv-out').textContent = ok ? S.done : t().errLoad; if (!ok) e.target.disabled = false;
+      };
+    });
+  }
   async function route() {
     window.scrollTo(0, 0);
     const [, kind, arg] = location.hash.split('/');
@@ -811,6 +850,7 @@
       else if (kind === 'match') await matchPage(arg === 'run');
       else if (kind === 'report') await reportPage(arg === 'run');
       else if (kind === 'safety') safetyPage();
+      else if (kind === 'services') servicesPage();
       else if (kind === 'news') await newsPage(arg);
       else if (kind === 'me') await mePage();
       else if (kind === 'recognition') { const [, , f, tt, pp] = location.hash.split('/'); await recognition(/^[A-Za-z]{2}$/.test(f || '') ? f.toUpperCase() : '', /^[A-Za-z]{2}$/.test(tt || '') ? tt.toUpperCase() : '', /^[a-z]+$/.test(pp || '') ? pp : ''); }

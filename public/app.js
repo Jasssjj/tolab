@@ -95,7 +95,7 @@
         <div class="search hs"><input id="q" type="search" placeholder="${esc(t().search)}" autocomplete="off" aria-label="${esc(t().search)}"><div id="res" class="results" hidden></div></div>
         ${levelChips()}
         <a class="btn xl" href="#/match">${esc(t().cta1)}</a>
-        <p class="indep">${esc(t().indep)}</p>
+        <p class="indep">${esc(t().indep)}</p>${safetyChip()}
         <div class="intents" role="group" aria-label="${esc(t().iAsk)}">
           <a class="chip" href="#/match" data-intent="afford">${esc(t().iAfford)}</a><a class="chip" href="#/match" data-intent="schol">${esc(t().iSchol)}</a><a class="chip" href="#/match" data-intent="stay">${esc(t().iStay)}</a>
           <a class="chip" href="#/recognition">${esc(t().iRecog)}</a><a class="chip" href="#/compare">${esc(t().iCmp)}</a><a class="chip" href="#/ask">${esc(t().iAsk)}</a><a class="chip" href="#/discover">${esc(t().dcCta)}</a><a class="chip" href="#/paths">${esc(t().pthT)}</a></div>
@@ -767,6 +767,40 @@
     $('#ap-go').onclick = async (e) => { e.target.disabled = true; const ok = await signal('apply', cc); $('#ap-out').textContent = ok ? t().apDone : t().errLoad; };
   }
 
+
+  // ---- Safety guide (#/safety): how to spot misleading study-abroad ads. Generic; names no agency.
+  const SAFE = {
+    ar: { nav: 'تحذير: إعلانات مضلِّلة', title: 'كيف تكتشف إعلان دراسة بالخارج مضلِّلًا؟', intro: 'كثير من الإعلانات تجذبك بأسعار منخفضة و«منح كاملة». هذه علامات تستحق التوقف قبل أن تدفع أي مبلغ. هذا دليل عام لا يتهم جهة بعينها.',
+      flags: [
+        ['«منحة كاملة» مع رسوم «معالجة المنحة»', 'المنحة الحقيقية لا تُباع. إذا طُلب منك مبلغ كبير لقاء «ضمان» المنحة أو معالجتها، فهذه علامة خطر. المنح الرسمية تُقدَّم عبر موقع الجهة المانحة أو الجامعة مجانًا.'],
+        ['شرط «ادفع أولًا» قبل خطاب قبول رسمي', 'لا تدفع للوكيل رسومًا كبيرة قبل أن تحصل على خطاب قبول من الجامعة وتتحقق منه من موقعها الرسمي.'],
+        ['ضغط وعجلة', '«المقاعد محدودة» و«فرصة نادرة» و«حتى اكتمال المقاعد» أسلوب لدفعك لقرار سريع. القبول الحقيقي له مواعيد معلنة على موقع الجامعة.'],
+        ['جامعة بلا اسم أو معلومات ناقصة', 'إعلان يخفي اسم الجامعة أو يذكر «جامعة في مقاطعة كذا» دون رابط رسمي لا يمكن التحقق منه.'],
+        ['أسعار تبدو أرخص من المعتاد بكثير', 'قارن بصفحة الجامعة نفسها. السعر الشامل «رسوم + سكن + خدمات» قد يخفي رسومًا إضافية تظهر لاحقًا.'],
+        ['تواصل عبر تطبيق دردشة فقط', 'وكالة جادة لها موقع وعنوان وسجل تجاري ووسيلة دفع موثقة، وتعطيك عقدًا مكتوبًا بالرسوم والاسترداد.'],
+        ['مواعيد أو تفاصيل متناقضة', 'تواريخ دفعات أو قبول لا تتفق داخل الإعلان نفسه إشارة إلى إعلان غير مدقَّق.']],
+      do: ['ادخل الموقع الرسمي للجامعة بنفسك (لا عبر الرابط في الإعلان) وتأكد من البرنامج والرسوم والموعد.', 'اطلب خطاب القبول الرسمي وتحقق منه مع مكتب القبول مباشرة.', 'ادفع رسوم الجامعة إلى حساب الجامعة نفسه كلما أمكن.', 'اطلب عقدًا مكتوبًا يوضح كل الرسوم وشروط الاسترداد قبل أي دفع.', 'للمنح الحكومية: راجع وزارة التعليم في بلدك أو الموقع الرسمي للمنحة.'],
+      h1: 'علامات الخطر', h2: 'ماذا تفعل', note: 'هذا دليل توعوي عام وليس اتهامًا لجهة. المنصة لا تتقاضى مالًا من أي جامعة أو وكالة. تحقق دائمًا من المصدر الرسمي.', cta: 'ابنِ تقريري من مصادر رسمية', ban: 'تنبيه: قبل أن تدفع لأي إعلان دراسة بالخارج، اقرأ علامات الخطر' },
+    en: { nav: 'Warning: misleading ads', title: 'How to spot a misleading study-abroad ad', intro: 'Many ads lure you with low prices and “full scholarships”. These are signs to pause before paying anything. This is a general guide and accuses no specific organisation.',
+      flags: [
+        ['“Full scholarship” plus a “scholarship processing fee”', 'Real scholarships are not sold. A large payment to “secure” or “process” a scholarship is a red flag. Official scholarships are applied for free through the funder or the university.'],
+        ['“Pay first” before an official admission letter', 'Do not pay an agent large fees before you hold an admission letter from the university and have verified it on the university’s own site.'],
+        ['Pressure and urgency', '“Limited seats”, “rare opportunity” and “until seats are filled” push you into a fast decision. Real admissions have published deadlines on the university site.'],
+        ['No university name, or missing details', 'An ad that hides the university name or gives no official link cannot be verified.'],
+        ['Prices far below normal', 'Compare with the university’s own page. An all-in “fees + housing + services” price can hide extra charges that appear later.'],
+        ['Contact only through a chat app', 'A serious agency has a website, an address, a business registration, traceable payment and a written contract covering fees and refunds.'],
+        ['Contradictory dates or details', 'Intake or payment dates that disagree inside the same ad suggest it was never checked.']],
+      do: ['Open the university’s official site yourself (not via the ad link) and confirm programme, fees and deadline.', 'Ask for the official admission letter and verify it with the admissions office directly.', 'Pay university fees to the university’s own account whenever possible.', 'Get a written contract listing every fee and the refund terms before paying.', 'For government scholarships, check your ministry of education or the official scholarship site.'],
+      h1: 'Red flags', h2: 'What to do', note: 'A general awareness guide, not an accusation against anyone. The platform takes no money from any university or agency. Always verify at the official source.', cta: 'Build my report from official sources', ban: 'Before paying any study-abroad ad, read the red flags' } };
+  const SAFEt = () => SAFE[lang] || SAFE.en;
+  const safetyChip = () => `<a class="chip" href="#/safety" style="margin-top:10px;display:inline-block">⚠ ${esc(SAFEt().nav)}</a>`;
+  function safetyPage() {
+    const S = SAFEt();
+    $('#app').innerHTML = `${backLink()}<h1>${esc(S.title)}</h1><p class="intro">${esc(S.intro)}</p>
+      <h2>${esc(S.h1)}</h2><div class="stack" style="display:grid;gap:10px">${S.flags.map(([a, b]) => `<section class="card"><h3>⚠ ${esc(a)}</h3><p>${esc(b)}</p></section>`).join('')}</div>
+      <h2>${esc(S.h2)}</h2><section class="card"><ul class="plain">${S.do.map((x) => `<li>✓ ${esc(x)}</li>`).join('')}</ul></section>
+      <p class="note">${esc(S.note)}</p><a class="btn xl" href="#/report">${esc(S.cta)} ${arrow()}</a>`;
+  }
   async function route() {
     window.scrollTo(0, 0);
     const [, kind, arg] = location.hash.split('/');
@@ -776,6 +810,7 @@
       else if (kind === 'major' && arg) await major(arg);
       else if (kind === 'match') await matchPage(arg === 'run');
       else if (kind === 'report') await reportPage(arg === 'run');
+      else if (kind === 'safety') safetyPage();
       else if (kind === 'news') await newsPage(arg);
       else if (kind === 'me') await mePage();
       else if (kind === 'recognition') { const [, , f, tt, pp] = location.hash.split('/'); await recognition(/^[A-Za-z]{2}$/.test(f || '') ? f.toUpperCase() : '', /^[A-Za-z]{2}$/.test(tt || '') ? tt.toUpperCase() : '', /^[a-z]+$/.test(pp || '') ? pp : ''); }

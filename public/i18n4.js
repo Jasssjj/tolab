@@ -1,7 +1,7 @@
 // v4 strings (design v2). ENGLISH IS THE MASTER; every other language is a translation of the English keys below.
 (() => {
   const EN = {
-    intro: 'The first comprehensive platform to use artificial intelligence to help students by providing all the essential information they need to complete their studies in their home countries or abroad.',
+    intro: 'This platform was designed to help students by providing all the essential information they need to complete their studies in their home countries or abroad.',
     h1: 'Study at home or abroad, with the sources shown', scope: "Bachelor's, master's and doctoral programmes are listed where documented.",
     sourcedEvery: 'every fact sourced', cta1: 'Start with the Smart Advisor', iAfford: 'Countries I can afford', iSchol: 'Scholarships for my passport', iStay: 'Study to stay', iRecog: 'Degree recognition',
     iCmp: 'Compare countries', iAsk: 'Ask a question', nHome: 'Home', nMatch: 'Smart advisor', nCompare: 'Compare', nNews: 'News', nAsk: 'Ask', nMe: 'Me', nRecog: 'Recognition', skip: 'Skip to content',
@@ -55,7 +55,7 @@
     recN2: 'UNESCO Global Convention on the recognition of higher education qualifications: adopted in 2019, in force since 5 March 2023 for its States Parties.',
     recN3: 'Lisbon Recognition Convention (1997): its members set up national information centres.', recListed: 'Countries with documented recognition information' };
   const T = {
-    ar: { intro: 'أول منصة شاملة تستخدم الذكاء الاصطناعي في مساعدة الطلاب، بتقديم كل المعلومات الضرورية التي يحتاجونها لإكمال دراستهم في بلدانهم أو خارجها.',
+    ar: { intro: 'صُمّمت هذه المنصة لمساعدة الطلاب بتقديم كل المعلومات الضرورية التي يحتاجونها لإكمال دراستهم في بلدانهم أو خارجها.',
       h1: 'ادرس في بلدك أو خارجه، والمصادر أمامك',
       scope: 'تُعرض برامج البكالوريوس والماجستير والدكتوراه متى توفّرت عنها معلومات بمصادرها.',
       sourcedEvery: 'كل معلومة بمصدرها',
@@ -164,7 +164,7 @@
       recN2: 'اتفاقية اليونسكو العالمية للاعتراف بمؤهلات التعليم العالي: اعتُمدت عام 2019 وسارية منذ 5 مارس 2023 على الدول الأطراف فيها.',
       recN3: 'اتفاقية لشبونة للاعتراف (1997): تلتزم الدول الأعضاء فيها بإنشاء مراكز وطنية للمعلومات.',
       recListed: 'دول لدينا معلومات موثقة عن المعادلة فيها' },
-    fr: { intro: 'La première plateforme complète qui utilise l\'intelligence artificielle pour aider les étudiants, en leur fournissant toutes les informations essentielles dont ils ont besoin pour poursuivre leurs études dans leur pays ou à l\'étranger.',
+    fr: { intro: 'Cette plateforme a été conçue pour aider les étudiants en leur fournissant toutes les informations essentielles dont ils ont besoin pour poursuivre leurs études dans leur pays ou à l\'étranger.',
       h1: 'Étudier chez vous ou à l\'étranger, sources à l\'appui',
       scope: 'Les programmes de licence, de master et de doctorat sont indiqués lorsqu\'ils sont documentés.',
       sourcedEvery: 'chaque fait sourcé',
@@ -273,7 +273,7 @@
       recN2: 'Convention mondiale de l\'UNESCO sur la reconnaissance des qualifications de l\'enseignement supérieur : adoptée en 2019, en vigueur depuis le 5 mars 2023 pour ses États parties.',
       recN3: 'Convention de Lisbonne sur la reconnaissance (1997) : ses membres créent des centres nationaux d\'information.',
       recListed: 'Pays avec informations documentées sur la reconnaissance' },
-    de: { intro: 'Die erste umfassende Plattform, die künstliche Intelligenz nutzt, um Studierende zu unterstützen – mit allen wichtigen Informationen, die sie brauchen, um ihr Studium im eigenen Land oder im Ausland abzuschließen.',
+    de: { intro: 'Diese Plattform wurde entwickelt, um Studierende zu unterstützen – mit allen wichtigen Informationen, die sie brauchen, um ihr Studium im eigenen Land oder im Ausland abzuschließen.',
       h1: 'Im eigenen Land oder im Ausland studieren – mit offengelegten Quellen',
       scope: 'Bachelor-, Master- und Promotionsprogramme werden aufgeführt, sofern sie dokumentiert sind.',
       sourcedEvery: 'jede Angabe mit Quelle',
@@ -382,7 +382,7 @@
       recN2: 'UNESCO-Weltübereinkommen zur Anerkennung von Hochschulqualifikationen: 2019 angenommen, seit dem 5. März 2023 für seine Vertragsstaaten in Kraft.',
       recN3: 'Lissabonner Anerkennungsübereinkommen (1997): Seine Mitglieder richten nationale Informationszentren ein.',
       recListed: 'Länder mit dokumentierten Anerkennungsinformationen' },
-    es: { intro: 'La primera plataforma integral que utiliza inteligencia artificial para ayudar a los estudiantes, ofreciéndoles toda la información esencial que necesitan para completar sus estudios en su país o en el extranjero.',
+    es: { intro: 'Esta plataforma ha sido diseñada para ayudar a los estudiantes, ofreciéndoles toda la información esencial que necesitan para completar sus estudios en su país o en el extranjero.',
       h1: 'Estudiar en tu país o en el extranjero, con las fuentes a la vista',
       scope: 'Se muestran programas de grado, máster y doctorado cuando están documentados.',
       sourcedEvery: 'cada dato con su fuente',
@@ -491,7 +491,7 @@
       recN2: 'Convenio Mundial de la UNESCO sobre el reconocimiento de cualificaciones de educación superior: aprobado en 2019, en vigor desde el 5 de marzo de 2023 para sus Estados parte.',
       recN3: 'Convenio de Lisboa sobre reconocimiento (1997): sus miembros crean centros nacionales de información.',
       recListed: 'Países con información documentada sobre reconocimiento' },
-    zh: { intro: '这是首个利用人工智能帮助学生的综合平台，提供他们在本国或海外完成学业所需的全部关键信息。',
+    zh: { intro: '本平台旨在帮助学生，提供他们在本国或海外完成学业所需的全部关键信息。',
       h1: '在国内或海外求学，来源一目了然',
       scope: '凡有资料记录的本科、硕士和博士项目均会列出。',
       sourcedEvery: '每条信息均注明来源',
@@ -600,7 +600,7 @@
       recN2: '联合国教科文组织《全球高等教育资历认可公约》：2019 年通过，自 2023 年 3 月 5 日起对其缔约国生效。',
       recN3: '《里斯本承认公约》（1997）：其成员国设立国家信息中心。',
       recListed: '已有认证信息记录的国家' },
-    hi: { intro: 'यह पहला व्यापक प्लेटफ़ॉर्म है जो कृत्रिम बुद्धिमत्ता की मदद से छात्रों को अपने देश में या विदेश में अपनी पढ़ाई पूरी करने के लिए ज़रूरी सभी जानकारियाँ उपलब्ध कराता है।',
+    hi: { intro: 'यह प्लेटफ़ॉर्म छात्रों की मदद के लिए बनाया गया है, ताकि उन्हें अपने देश में या विदेश में अपनी पढ़ाई पूरी करने के लिए ज़रूरी सभी जानकारियाँ मिल सकें।',
       h1: 'अपने देश या विदेश में पढ़ाई, स्रोतों के साथ',
       scope: 'जहाँ जानकारी प्रलेखित है, वहाँ स्नातक, स्नातकोत्तर और डॉक्टरेट कार्यक्रम सूचीबद्ध हैं।',
       sourcedEvery: 'हर जानकारी का स्रोत',

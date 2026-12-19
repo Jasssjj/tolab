@@ -1,8 +1,8 @@
 // v3 strings: brand, official intro, news tiers, live matcher, stats, theme
 (() => {
   const INTRO = {
-    ar: 'هذه أول منصة شاملة تستخدم الذكاء الاصطناعي في مساعدة الطلاب الراغبين في إكمال دراستهم العليا، وتقدّم كل المعلومات الضرورية التي يحتاجونها.',
-    en: 'The first comprehensive platform to use artificial intelligence to help students who want to pursue postgraduate studies, providing all the essential information they need.',
+    ar: 'صُمّمت هذه المنصة لمساعدة الطلاب الراغبين في إكمال دراستهم العليا، وتقدّم كل المعلومات الضرورية التي يحتاجونها.',
+    en: 'This platform was designed to help students who want to pursue postgraduate studies, providing all the essential information they need.',
     fr: "La première plateforme complète qui utilise l'intelligence artificielle pour aider les étudiants souhaitant poursuivre des études supérieures, en fournissant toutes les informations essentielles dont ils ont besoin.",
     de: 'Die erste umfassende Plattform, die künstliche Intelligenz nutzt, um Studierende bei ihrem weiterführenden Studium zu unterstützen – mit allen wichtigen Informationen, die sie brauchen.',
     es: 'La primera plataforma integral que utiliza inteligencia artificial para ayudar a los estudiantes que desean cursar estudios de posgrado, con toda la información esencial que necesitan.',
